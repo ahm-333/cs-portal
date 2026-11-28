@@ -613,6 +613,17 @@ export default function CourseWorkspaceClient({
     [sortedLessons]
   );
 
+  const { prevLesson, nextLesson } = useMemo(() => {
+    const idx = sortedLessons.findIndex((l) => l.id === currentLessonId);
+    return {
+      prevLesson: idx > 0 ? sortedLessons[idx - 1] : null,
+      nextLesson:
+        idx >= 0 && idx + 1 < sortedLessons.length
+          ? sortedLessons[idx + 1]
+          : null,
+    };
+  }, [sortedLessons, currentLessonId]);
+
   const lessonChapters = useMemo(() => {
     if (lesson?.chapters && lesson.chapters.length > 0) return lesson.chapters;
     if (activeLessonMeta?.chapters && activeLessonMeta.chapters.length > 0) {
@@ -1801,11 +1812,14 @@ export default function CourseWorkspaceClient({
               /* ==================== 4-PILLAR ACTIVE STUDY STAGE ==================== */
               <>
                 {/* PILLAR 1: Video Player */}
-                <div className={activeTab === "video" ? "space-y-5" : "hidden"}>
+                <div className={activeTab === "video" ? "space-y-4" : "hidden"}>
                   <VideoPlayer
+                    key={`${currentLessonId}-${lesson?.video_id ?? "none"}`}
                     provider={lesson?.video_provider ?? "youtube"}
                     videoId={lesson?.video_id ?? null}
                     title={parsedLessonTitle.primary}
+                    courseCode={course.code}
+                    lessonNum={lessonNumPadded}
                     chapters={lessonChapters}
                     durationMinutes={
                       lesson?.duration_minutes ??
@@ -1826,6 +1840,94 @@ export default function CourseWorkspaceClient({
                         `${portal.profile.dept} · Year ${portal.profile.year}`,
                     }}
                   />
+
+                  {/* Mobile Next-Step Quiz Prompt Card (< sm) */}
+                  <div
+                    className="flex items-center justify-between gap-3 rounded-2xl border px-3.5 py-3 sm:hidden"
+                    style={{
+                      background: "var(--bg-canvas)",
+                      borderColor: "var(--border-soft)",
+                    }}
+                  >
+                    <div className="min-w-0">
+                      <div
+                        className="text-[10.5px] font-bold"
+                        style={{ color: "var(--text-muted)" }}
+                      >
+                        الخطوة التالية في الفصل
+                      </div>
+                      <div
+                        className="truncate text-[12.5px] font-extrabold"
+                        style={{ color: "var(--text-primary)" }}
+                      >
+                        اختبر فهمك في {effectiveQuestions.length} سؤال
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectTab("quiz")}
+                      className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border px-3 text-[11.5px] font-extrabold transition-colors"
+                      style={{
+                        background: "var(--accent-warm-soft)",
+                        borderColor:
+                          "color-mix(in srgb, var(--accent-warm) 38%, transparent)",
+                        color: "var(--accent-warm-text)",
+                      }}
+                    >
+                      <span>ابدأ الكويز ←</span>
+                    </button>
+                  </div>
+
+                  {/* Desktop Calm Prev / Quiz / Next Footer (sm+) */}
+                  <div
+                    className="hidden items-center justify-between gap-3 border-t pt-3.5 sm:flex"
+                    style={{ borderColor: "var(--border-soft)" }}
+                  >
+                    {prevLesson ? (
+                      <Link
+                        href={`/courses/${course.slug}/${prevLesson.id}`}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[12px] font-bold transition-colors hover:border-[var(--border-strong)]"
+                        style={{
+                          background: "var(--bg-canvas)",
+                          borderColor: "var(--border-soft)",
+                          color: "var(--text-secondary)",
+                        }}
+                      >
+                        <span>→ الفصل السابق</span>
+                      </Link>
+                    ) : (
+                      <span className="w-24" aria-hidden="true" />
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => handleSelectTab("quiz")}
+                      className="cursor-pointer text-[12px] font-semibold transition-colors hover:opacity-90"
+                      style={{ color: "var(--text-muted)" }}
+                    >
+                      مستعد للاختبار؟{" "}
+                      <strong style={{ color: "var(--accent-warm-text)" }}>
+                        ابدأ كويز الفصل ({effectiveQuestions.length} سؤال) ←
+                      </strong>
+                    </button>
+
+                    {nextLesson ? (
+                      <Link
+                        href={`/courses/${course.slug}/${nextLesson.id}`}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[12px] font-extrabold transition-all hover:-translate-y-0.5"
+                        style={{
+                          background: "var(--accent-warm-soft)",
+                          borderColor:
+                            "color-mix(in srgb, var(--accent-warm) 40%, transparent)",
+                          color: "var(--accent-warm-text)",
+                        }}
+                      >
+                        <span>الفصل التالي ←</span>
+                      </Link>
+                    ) : (
+                      <span className="w-24" aria-hidden="true" />
+                    )}
+                  </div>
                 </div>
 
                 {/* PILLAR 2: Read Chapter (ChapterInteractiveViewer / CourseInteractiveLab) */}

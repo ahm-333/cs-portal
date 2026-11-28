@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "motion/react";
 import { BookOpen, Home, Play, User } from "lucide-react";
 import { usePortalState } from "@/lib/stores/portalStore";
 
@@ -74,7 +73,7 @@ export function MobileBottomDock() {
   return (
     <nav
       aria-label="التنقل السريع"
-      className="md:hidden fixed bottom-0 inset-x-0 w-full z-40 border-t backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
+      className="md:hidden fixed bottom-0 inset-x-0 w-full z-50 [transform:translateZ(0)] border-t backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
       style={{
         background: "var(--atelier-dock-bg)",
         borderColor: "var(--atelier-dock-border)",
@@ -100,18 +99,16 @@ export function MobileBottomDock() {
             >
               {isActive && (
                 <>
-                  <motion.span
-                    layoutId="mobileDockTopIndicator"
-                    transition={{ type: "spring", stiffness: 440, damping: 34 }}
-                    className="absolute top-0 inset-x-4 h-[2px] rounded-full"
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 inset-x-4 h-[2px] rounded-full transition-opacity duration-200"
                     style={{
                       background: "var(--brand-primary)",
                     }}
                   />
-                  <motion.span
-                    layoutId="mobileDockActivePill"
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-y-1.5 inset-x-1 rounded-2xl"
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-1.5 inset-x-1 rounded-2xl transition-all duration-200"
                     style={{
                       background: "var(--atelier-dock-active-bg)",
                     }}

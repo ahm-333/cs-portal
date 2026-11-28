@@ -11,6 +11,7 @@ import {
   BookOpenText,
   Box,
   Check,
+  ChevronDown,
   ChevronLeft,
   CircuitBoard,
   Clock,
@@ -721,7 +722,7 @@ export function CoursesHubClient({
   const [filterMode, setFilterMode] = useState<FilterMode>("all");
   const [mobileSearch, setMobileSearch] = useState("");
   const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
-  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [mobileExpandedId, setMobileExpandedId] = useState<string | null>(null);
   const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
@@ -773,23 +774,6 @@ export function CoursesHubClient({
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [avatarMenuOpen]);
-
-  // Close mobile bottom sheet on Escape and lock body scroll while open
-  useEffect(() => {
-    if (!mobileSheetOpen) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMobileSheetOpen(false);
-    };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [mobileSheetOpen]);
 
   const availableYears = useMemo(() => {
     const years = Array.from(new Set(courses.map((c) => c.year_level))).sort(
@@ -875,13 +859,27 @@ export function CoursesHubClient({
     return filteredCourses[0];
   }, [filteredCourses, selectedCourseId, portal.lastVisited?.courseSlug]);
 
-  const handleSelectCourse = (courseId: string, openSheetOnMobile: boolean) => {
-    setSelectedCourseId(courseId);
-    if (openSheetOnMobile && typeof window !== "undefined") {
-      if (!window.matchMedia("(min-width: 1024px)").matches) {
-        setMobileSheetOpen(true);
-      }
+  const effectiveMobileExpandedId = useMemo(() => {
+    if (mobileExpandedId === "__none__") return null;
+    if (
+      mobileExpandedId &&
+      filteredCourses.some((c) => c.id === mobileExpandedId)
+    ) {
+      return mobileExpandedId;
     }
+    return activeCourse?.id ?? null;
+  }, [mobileExpandedId, filteredCourses, activeCourse]);
+
+  const handleToggleMobileCourse = (courseId: string) => {
+    setSelectedCourseId(courseId);
+    setMobileExpandedId((prev) => {
+      const current = prev === null ? (activeCourse?.id ?? null) : prev;
+      return current === courseId ? "__none__" : courseId;
+    });
+  };
+
+  const handleSelectCourse = (courseId: string) => {
+    setSelectedCourseId(courseId);
   };
 
   const handleLogout = async () => {
@@ -993,8 +991,7 @@ export function CoursesHubClient({
               />
             </div>
 
-            <BrandName size="md" className="hidden sm:inline-flex" />
-            <BrandName size="sm" className="sm:hidden" />
+            <BrandName size="sm" />
 
             <span
               className="hidden lg:inline-block w-px h-3.5 shrink-0"
@@ -1507,50 +1504,463 @@ export function CoursesHubClient({
             </button>
           </section>
         ) : (
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
-            {/* RIGHT (7 Cols): Editorial Numbered Swiss Course Index */}
-            <div className="lg:col-span-7 space-y-2.5">
-              {filteredCourses.map((course, idx) => {
-                const { total, pct, isUnlocked } = getCourseProgress(course);
+          <>
+            {/* ==================== MOBILE (< lg): OPTION 01 — INLINE EXPANDABLE CARDS ==================== */}
+            <section className="lg:hidden space-y-3">
+              {filteredCourses.map((course) => {
+                const { lessons, total, pct, isUnlocked } =
+                  getCourseProgress(course);
                 const isSoon = total === 0;
-                const isSelected = activeCourse?.id === course.id;
-                const orderNum = String(idx + 1).padStart(2, "0");
+                const isExpanded = effectiveMobileExpandedId === course.id;
+                const lastVisitedInThis =
+                  portal.lastVisited?.courseSlug === course.slug
+                    ? portal.lastVisited.lessonId
+                    : null;
 
-                const rowBg = isSelected
-                  ? isDark
-                    ? "rgba(24, 27, 36, 0.96)"
-                    : "#ffffff"
-                  : isDark
-                    ? "rgba(15, 17, 23, 0.84)"
-                    : "rgba(255, 255, 255, 0.78)";
+                const resumeLesson =
+                  (lastVisitedInThis
+                    ? lessons.find((l) => l.id === lastVisitedInThis)
+                    : null) ??
+                  lessons.find(
+                    (l) =>
+                      !portal.completedLessons.includes(l.id) &&
+                      (isUnlocked || l.is_free_preview)
+                  ) ??
+                  lessons[0] ??
+                  null;
 
-                const rowBorder = isSelected
-                  ? isDark
-                    ? "rgba(216, 176, 122, 0.48)"
-                    : "rgba(22, 40, 71, 0.34)"
-                  : "var(--border-soft)";
+                const primaryHref = resumeLesson
+                  ? `/courses/${course.slug}/${resumeLesson.id}`
+                  : `/courses/${course.slug}`;
+                const summaryHref = resumeLesson
+                  ? `/courses/${course.slug}/${resumeLesson.id}?tab=summary`
+                  : `/courses/${course.slug}`;
 
-                const rowShadow = isSelected
-                  ? isDark
-                    ? "0 14px 34px rgba(0, 0, 0, 0.42)"
-                    : "0 14px 34px rgba(18, 28, 45, 0.09)"
-                  : "none";
+                const resumeNum = resumeLesson
+                  ? String(resumeLesson.order_index).padStart(2, "0")
+                  : "01";
+                const primaryLabel = isSoon
+                  ? "قريباً"
+                  : lastVisitedInThis || pct > 0
+                    ? pct === 100
+                      ? "مراجعة المادة"
+                      : `استكمال الفصل ${resumeNum}`
+                    : "ابدأ المادة";
 
                 return (
-                  <button
+                  <article
                     key={course.id}
-                    type="button"
-                    onMouseEnter={() => setSelectedCourseId(course.id)}
-                    onFocus={() => setSelectedCourseId(course.id)}
-                    onClick={() => handleSelectCourse(course.id, true)}
-                    aria-pressed={isSelected}
-                    className="group relative w-full text-right rounded-2xl border p-3.5 sm:p-4 flex items-center gap-3 sm:gap-4 transition-all duration-200 cursor-pointer overflow-hidden hover:border-[var(--border-strong)]"
+                    className="rounded-[20px] border overflow-hidden transition-all duration-200"
                     style={{
-                      background: rowBg,
-                      borderColor: rowBorder,
-                      boxShadow: rowShadow,
+                      background: isExpanded
+                        ? isDark
+                          ? "linear-gradient(160deg, #161a24 0%, #101218 100%)"
+                          : "#ffffff"
+                        : isDark
+                          ? "rgba(17, 19, 25, 0.9)"
+                          : "rgba(255, 255, 255, 0.9)",
+                      borderColor: isExpanded
+                        ? isDark
+                          ? "rgba(216, 176, 122, 0.42)"
+                          : "rgba(22, 40, 71, 0.32)"
+                        : "var(--border-soft)",
+                      boxShadow: isExpanded
+                        ? isDark
+                          ? "0 16px 38px rgba(0, 0, 0, 0.45)"
+                          : "0 14px 34px rgba(18, 28, 45, 0.1)"
+                        : "none",
                     }}
                   >
+                    {/* Card Header Toggle Button */}
+                    <button
+                      type="button"
+                      onClick={() => handleToggleMobileCourse(course.id)}
+                      aria-expanded={isExpanded}
+                      className="w-full p-4 text-right flex items-start justify-between gap-3 cursor-pointer"
+                    >
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        {/* Code + Access Pill Row */}
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span
+                            dir="ltr"
+                            className="font-mono-code text-[10.5px] font-extrabold px-2 py-0.5 rounded-md border"
+                            style={{
+                              background: "var(--bg-subtle)",
+                              borderColor: "var(--border-soft)",
+                              color: "var(--text-secondary)",
+                            }}
+                          >
+                            {course.code}
+                          </span>
+                          <span
+                            className="inline-flex items-center text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full"
+                            style={
+                              isSoon
+                                ? {
+                                    background: "var(--brand-soft)",
+                                    color: "var(--brand-soft-text)",
+                                  }
+                                : !course.is_paid || isUnlocked
+                                  ? {
+                                      background: "var(--success-soft)",
+                                      color: "var(--success-fg)",
+                                    }
+                                  : {
+                                      background: "var(--accent-warm-soft)",
+                                      color: "var(--accent-warm-text)",
+                                    }
+                            }
+                          >
+                            {isSoon
+                              ? "قريباً"
+                              : !course.is_paid
+                                ? "مجاني"
+                                : isUnlocked
+                                  ? "مُفعّل ✓"
+                                  : `${course.price} ج.م`}
+                          </span>
+                        </div>
+
+                        {/* Full Untruncated English Title */}
+                        <h2
+                          className="font-en text-[17px] font-black leading-snug tracking-tight"
+                          style={{ color: "var(--text-primary)" }}
+                        >
+                          {course.title_en}
+                        </h2>
+
+                        {/* Arabic Subtitle + Chapters + Duration */}
+                        <div
+                          className="text-[12px] font-semibold leading-relaxed"
+                          style={{ color: "var(--text-secondary)" }}
+                        >
+                          {course.title} ·{" "}
+                          <span style={{ color: "var(--text-muted)" }}>
+                            {isSoon
+                              ? "جاري التجهيز"
+                              : `${total} ${getChaptersUnit(total)} · ${course.duration_minutes} د`}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Left Cluster: Mini Swiss Progress Ring + Expand Caret */}
+                      <div className="flex flex-col items-center gap-2 shrink-0">
+                        <MiniSwissProgressRing
+                          pct={pct}
+                          isSoon={isSoon}
+                          isSelected={isExpanded}
+                          isDark={isDark}
+                        />
+                        <span
+                          className="inline-flex items-center gap-0.5 text-[10.5px] font-extrabold"
+                          style={{
+                            color: isExpanded
+                              ? isDark
+                                ? "#e8c796"
+                                : "#162847"
+                              : "var(--text-muted)",
+                          }}
+                        >
+                          <span>{isExpanded ? "إخفاء" : "الفصول"}</span>
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                              isExpanded ? "rotate-180" : ""
+                            }`}
+                          />
+                        </span>
+                      </div>
+                    </button>
+
+                    {/* Smooth Inline Expanded Chapters Panel */}
+                    <AnimatePresence initial={false}>
+                      {isExpanded && (
+                        <motion.div
+                          initial={
+                            prefersReducedMotion
+                              ? { opacity: 1 }
+                              : { opacity: 0, height: 0 }
+                          }
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, height: 0 }
+                          }
+                          transition={{ duration: 0.22, ease: "easeOut" }}
+                          className="overflow-hidden"
+                        >
+                          <div
+                            className="px-4 pb-4 pt-3 border-t space-y-3"
+                            style={{ borderColor: "var(--border-soft)" }}
+                          >
+                            {isSoon ? (
+                              <div
+                                className="rounded-xl border border-dashed px-3.5 py-3 text-center text-[12px] font-semibold"
+                                style={{
+                                  borderColor: "var(--border-strong)",
+                                  color: "var(--text-secondary)",
+                                }}
+                              >
+                                جاري تجهيز فصول المادة وسيتم إتاحتها قريباً.
+                              </div>
+                            ) : (
+                              <>
+                                {/* Chapters List Right Inside the Card */}
+                                <div className="space-y-1.5">
+                                  {lessons.map((lesson) => {
+                                    const isDone =
+                                      portal.completedLessons.includes(
+                                        lesson.id
+                                      );
+                                    const isCurrent =
+                                      lastVisitedInThis === lesson.id;
+                                    const isLocked =
+                                      course.is_paid &&
+                                      !isUnlocked &&
+                                      !lesson.is_free_preview;
+                                    const numStr = String(
+                                      lesson.order_index
+                                    ).padStart(2, "0");
+
+                                    const rowInner = (
+                                      <>
+                                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                                          <span
+                                            className="w-6 h-6 rounded-lg font-mono-code text-[10.5px] font-extrabold flex items-center justify-center shrink-0"
+                                            style={
+                                              isDone
+                                                ? {
+                                                    background:
+                                                      "var(--success-soft)",
+                                                    color: "var(--success-fg)",
+                                                  }
+                                                : isCurrent
+                                                  ? {
+                                                      background: isDark
+                                                        ? "#d8b07a"
+                                                        : "#162847",
+                                                      color: isDark
+                                                        ? "#0b0d12"
+                                                        : "#ffffff",
+                                                    }
+                                                  : {
+                                                      background:
+                                                        "var(--bg-subtle)",
+                                                      color:
+                                                        "var(--text-muted)",
+                                                    }
+                                            }
+                                          >
+                                            {isDone ? (
+                                              <Check className="w-3.5 h-3.5" />
+                                            ) : isLocked ? (
+                                              <Lock className="w-3 h-3" />
+                                            ) : (
+                                              numStr
+                                            )}
+                                          </span>
+                                          <span
+                                            className="text-[12.5px] font-bold truncate"
+                                            style={{
+                                              color: isCurrent
+                                                ? isDark
+                                                  ? "#eed2a4"
+                                                  : "#162847"
+                                                : "var(--text-primary)",
+                                            }}
+                                          >
+                                            {lesson.title}
+                                          </span>
+                                        </div>
+
+                                        <span
+                                          className="text-[11px] font-extrabold shrink-0"
+                                          style={{
+                                            color: isLocked
+                                              ? "var(--accent-warm-text)"
+                                              : isCurrent
+                                                ? isDark
+                                                  ? "#d8b07a"
+                                                  : "#c25e33"
+                                                : "var(--text-muted)",
+                                          }}
+                                        >
+                                          {isLocked
+                                            ? "اشتراك"
+                                            : isCurrent
+                                              ? "دخول ←"
+                                              : lesson.duration_minutes
+                                                ? `${lesson.duration_minutes} د`
+                                                : "فتح ←"}
+                                        </span>
+                                      </>
+                                    );
+
+                                    const itemStyle = {
+                                      background: isCurrent
+                                        ? isDark
+                                          ? "rgba(216, 176, 122, 0.12)"
+                                          : "rgba(22, 40, 71, 0.06)"
+                                        : isDark
+                                          ? "rgba(255, 255, 255, 0.03)"
+                                          : "var(--bg-canvas)",
+                                      borderColor: isCurrent
+                                        ? isDark
+                                          ? "rgba(216, 176, 122, 0.34)"
+                                          : "rgba(22, 40, 71, 0.22)"
+                                        : "var(--border-soft)",
+                                    };
+
+                                    if (isLocked) {
+                                      return (
+                                        <button
+                                          key={lesson.id}
+                                          type="button"
+                                          onClick={() =>
+                                            openUnlockModal({
+                                              courseId: course.id,
+                                              courseTitle: course.title,
+                                              courseCode: course.code,
+                                              price: course.price,
+                                            })
+                                          }
+                                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border flex items-center justify-between gap-2 text-right cursor-pointer"
+                                          style={itemStyle}
+                                        >
+                                          {rowInner}
+                                        </button>
+                                      );
+                                    }
+
+                                    return (
+                                      <Link
+                                        key={lesson.id}
+                                        href={`/courses/${course.slug}/${lesson.id}`}
+                                        className="w-full min-h-[42px] px-3 py-2 rounded-xl border flex items-center justify-between gap-2 text-right transition-colors"
+                                        style={itemStyle}
+                                      >
+                                        {rowInner}
+                                      </Link>
+                                    );
+                                  })}
+                                </div>
+
+                                {/* Action Buttons Row */}
+                                <div className="flex items-center gap-2 pt-1">
+                                  <Link
+                                    href={primaryHref}
+                                    className="flex-1 min-h-[42px] px-4 py-2 rounded-xl text-[12.5px] font-extrabold inline-flex items-center justify-center gap-1.5"
+                                    style={{
+                                      background: isDark
+                                        ? "linear-gradient(135deg, #d8b07a 0%, #b9894b 100%)"
+                                        : "#162847",
+                                      color: isDark ? "#0b0d12" : "#ffffff",
+                                    }}
+                                  >
+                                    <span className="truncate">
+                                      {primaryLabel}
+                                    </span>
+                                    <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+                                  </Link>
+
+                                  <Link
+                                    href={summaryHref}
+                                    className="min-h-[42px] px-3.5 py-2 rounded-xl border text-[12px] font-extrabold inline-flex items-center justify-center gap-1.5 shrink-0"
+                                    style={{
+                                      background: "var(--bg-canvas)",
+                                      borderColor: "var(--border-soft)",
+                                      color: "var(--text-primary)",
+                                    }}
+                                  >
+                                    <FileText
+                                      className="w-3.5 h-3.5 shrink-0"
+                                      style={{ color: "var(--accent-warm)" }}
+                                    />
+                                    <span>ملخص سريع</span>
+                                  </Link>
+                                </div>
+
+                                {course.is_paid && !isUnlocked && (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      openUnlockModal({
+                                        courseId: course.id,
+                                        courseTitle: course.title,
+                                        courseCode: course.code,
+                                        price: course.price,
+                                      })
+                                    }
+                                    className="w-full min-h-[38px] px-3 py-2 rounded-xl border text-[11.5px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                                    style={{
+                                      background: "var(--accent-warm-soft)",
+                                      borderColor:
+                                        "color-mix(in srgb, var(--accent-warm) 35%, transparent)",
+                                      color: "var(--accent-warm-text)",
+                                    }}
+                                  >
+                                    <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                                    <span>
+                                      اشترك لفتح كل الفصول ({course.price} ج.م)
+                                    </span>
+                                  </button>
+                                )}
+                              </>
+                            )}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </article>
+                );
+              })}
+            </section>
+
+            {/* ==================== DESKTOP (lg+): CONCEPT A — SPLIT EDITORIAL INDEX + STICKY INSPECTOR ==================== */}
+            <section className="hidden lg:grid lg:grid-cols-12 gap-7 items-start">
+              {/* RIGHT (7 Cols): Editorial Numbered Swiss Course Index */}
+              <div className="lg:col-span-7 space-y-2.5">
+                {filteredCourses.map((course, idx) => {
+                  const { total, pct, isUnlocked } = getCourseProgress(course);
+                  const isSoon = total === 0;
+                  const isSelected = activeCourse?.id === course.id;
+                  const orderNum = String(idx + 1).padStart(2, "0");
+
+                  const rowBg = isSelected
+                    ? isDark
+                      ? "rgba(24, 27, 36, 0.96)"
+                      : "#ffffff"
+                    : isDark
+                      ? "rgba(15, 17, 23, 0.84)"
+                      : "rgba(255, 255, 255, 0.78)";
+
+                  const rowBorder = isSelected
+                    ? isDark
+                      ? "rgba(216, 176, 122, 0.48)"
+                      : "rgba(22, 40, 71, 0.34)"
+                    : "var(--border-soft)";
+
+                  const rowShadow = isSelected
+                    ? isDark
+                      ? "0 14px 34px rgba(0, 0, 0, 0.42)"
+                      : "0 14px 34px rgba(18, 28, 45, 0.09)"
+                    : "none";
+
+                  return (
+                    <button
+                      key={course.id}
+                      type="button"
+                      onMouseEnter={() => setSelectedCourseId(course.id)}
+                      onFocus={() => setSelectedCourseId(course.id)}
+                      onClick={() => handleSelectCourse(course.id)}
+                      aria-pressed={isSelected}
+                      className="group relative w-full text-right rounded-2xl border p-4 flex items-center gap-4 transition-all duration-200 cursor-pointer overflow-hidden hover:border-[var(--border-strong)]"
+                      style={{
+                        background: rowBg,
+                        borderColor: rowBorder,
+                        boxShadow: rowShadow,
+                      }}
+                    >
                     {/* Active Subtle Right Accent Bar (Desktop visual anchor) */}
                     {isSelected && (
                       <motion.span
@@ -1769,6 +2179,7 @@ export function CoursesHubClient({
               )}
             </aside>
           </section>
+          </>
         )}
 
         {/* Quiet Bottom Editorial Strip */}
@@ -1816,93 +2227,6 @@ export function CoursesHubClient({
           </button>
         </section>
       </main>
-
-      {/* MOBILE BOTTOM SHEET (< lg): Exact Same Live Chapter Inspector */}
-      <AnimatePresence>
-        {mobileSheetOpen && activeCourse && (
-          <div
-            className="lg:hidden fixed inset-0 z-50 flex items-end justify-center"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`تفاصيل مادة ${activeCourse.title}`}
-          >
-            {/* Dim Backdrop */}
-            <motion.button
-              type="button"
-              aria-label="إغلاق النافذة"
-              onClick={() => setMobileSheetOpen(false)}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="absolute inset-0 bg-black/60 backdrop-blur-[2px] cursor-pointer"
-            />
-
-            {/* Native-Feeling Sheet Panel */}
-            <motion.div
-              initial={
-                prefersReducedMotion ? { opacity: 0 } : { y: "100%" }
-              }
-              animate={prefersReducedMotion ? { opacity: 1 } : { y: 0 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { y: "100%" }}
-              transition={{ type: "spring", stiffness: 360, damping: 36 }}
-              className="relative z-10 w-full max-w-[540px] max-h-[86vh] overflow-y-auto rounded-t-[28px] border-t border-x px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
-              style={
-                isDark
-                  ? {
-                      background:
-                        "linear-gradient(165deg, #161923 0%, #0c0e14 100%)",
-                      borderColor: "rgba(216, 176, 122, 0.28)",
-                      boxShadow: "0 -18px 50px rgba(0, 0, 0, 0.65)",
-                    }
-                  : {
-                      background:
-                        "linear-gradient(165deg, #1a2f52 0%, #0d1a30 100%)",
-                      borderColor: "rgba(235, 208, 162, 0.24)",
-                      boxShadow: "0 -18px 50px rgba(13, 26, 48, 0.45)",
-                    }
-              }
-            >
-              {/* Grab Handle + Close */}
-              <div className="flex items-center justify-between mb-3">
-                <span className="w-8" aria-hidden="true" />
-                <span
-                  aria-hidden="true"
-                  className="w-10 h-1 rounded-full bg-white/25"
-                />
-                <button
-                  type="button"
-                  onClick={() => setMobileSheetOpen(false)}
-                  aria-label="إغلاق"
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/18 text-white/85 flex items-center justify-center transition-colors cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {(() => {
-                const { lessons, isUnlocked } = getCourseProgress(activeCourse);
-                const lastVisitedInThis =
-                  portal.lastVisited?.courseSlug === activeCourse.slug
-                    ? portal.lastVisited.lessonId
-                    : null;
-
-                return (
-                  <CourseInspectorContent
-                    course={activeCourse}
-                    lessons={lessons}
-                    completedLessons={portal.completedLessons}
-                    isUnlocked={isUnlocked}
-                    lastVisitedLessonId={lastVisitedInThis}
-                    isDark={isDark}
-                    onNavigate={() => setMobileSheetOpen(false)}
-                  />
-                );
-              })()}
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
 
       <Footer variant="compact" />
       <MobileBottomDock />
