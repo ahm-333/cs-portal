@@ -101,10 +101,10 @@ export function LandingFaqSection() {
                   delay: prefersReducedMotion ? 0 : idx * 0.06,
                   ease: EDITORIAL_EASE,
                 }}
-                className={`relative border-b border-[#1e355c]/14 dark:border-[#fff5e6]/10 transition-[padding,background-color] duration-300 ${
+                className={`relative border-b border-[#17305a]/14 dark:border-[#fff5e6]/10 transition-[padding,background-color,box-shadow] duration-300 ${
                   isOpen
-                    ? "pr-4 sm:pr-[18px] pl-2 bg-white/55 dark:bg-[#d8b07a]/[0.03]"
-                    : "px-2 hover:bg-[#1e355c]/[0.035] dark:hover:bg-[#d8b07a]/[0.035]"
+                    ? "pr-4 sm:pr-[20px] pl-3 rounded-2xl bg-[linear-gradient(180deg,rgba(255,255,255,0.97)_0%,rgba(252,248,240,0.93)_100%)] shadow-[0_14px_32px_-10px_rgba(18,38,72,0.13),0_6px_16px_-8px_rgba(200,92,45,0.1),inset_0_1px_0_#ffffff] dark:rounded-none dark:bg-none dark:bg-[#d8b07a]/[0.03] dark:shadow-none"
+                    : "px-2 hover:bg-white/65 dark:hover:bg-[#d8b07a]/[0.035]"
                 }`}
               >
                 {/* Animated Vertical 2.5px Accent Bar on RTL Right Edge */}

@@ -17,7 +17,7 @@ export function Footer({ variant = "default", className = "" }: FooterProps) {
   if (variant === "compact") {
     return (
       <footer
-        className={`border-t mt-8 backdrop-blur-md bg-[var(--bg-surface)]/80 border-[#1e355c]/12 dark:border-[#fff5e6]/10 ${className}`}
+        className={`border-t mt-8 backdrop-blur-md bg-[linear-gradient(180deg,rgba(255,253,249,0.92)_0%,rgba(248,243,234,0.95)_100%)] border-[#17305a]/14 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-none dark:bg-[var(--bg-surface)]/80 dark:border-[#fff5e6]/10 dark:shadow-none ${className}`}
       >
         <div
           className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-20 md:py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-right text-[12px]"
@@ -35,7 +35,7 @@ export function Footer({ variant = "default", className = "" }: FooterProps) {
 
   return (
     <footer
-      className={`border-t backdrop-blur-md bg-[var(--bg-surface)]/80 border-[#1e355c]/12 dark:border-[#fff5e6]/10 ${className}`}
+      className={`border-t backdrop-blur-md bg-[linear-gradient(180deg,rgba(255,253,249,0.92)_0%,rgba(248,243,234,0.95)_100%)] border-[#17305a]/14 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-none dark:bg-[var(--bg-surface)]/80 dark:border-[#fff5e6]/10 dark:shadow-none ${className}`}
     >
       <div
         className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-20 md:pt-6 md:pb-8 flex flex-col md:flex-row items-center justify-between gap-3 md:gap-5 text-center md:text-right text-[12px]"

@@ -276,7 +276,7 @@ export function RealitySwitchSection() {
         {/* RIGHT CARD (RTL Start): BEFORE — Recessed Dashed Parchment / Obsidian Chaos Pile */}
         <article
           ref={chaosPanelRef}
-          className="scroll-lift relative overflow-hidden rounded-[24px] sm:rounded-[26px] p-5 sm:p-7 flex flex-col justify-between bg-white/[0.58] border border-dashed border-[#c25e33]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_12px_32px_rgba(18,28,45,0.05)] backdrop-blur-sm dark:bg-[#0c0e14]/95 dark:border-[#d97852]/30 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.03),0_26px_64px_rgba(0,0,0,0.48)]"
+          className="scroll-lift relative overflow-hidden rounded-[24px] sm:rounded-[26px] p-5 sm:p-7 flex flex-col justify-between bg-[linear-gradient(165deg,rgba(255,253,249,0.92)_0%,rgba(248,240,231,0.88)_100%)] border border-dashed border-[#c85c2d]/42 shadow-[inset_0_1px_0_rgba(255,255,255,0.96),0_18px_42px_-12px_rgba(20,42,80,0.12),0_10px_24px_-12px_rgba(200,92,45,0.12)] dark:bg-none dark:bg-[#0c0e14]/95 dark:border-[#d97852]/30 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.03),0_26px_64px_rgba(0,0,0,0.48)]"
         >
           {/* Card Header */}
           <div className="flex items-start sm:items-center justify-between gap-3">

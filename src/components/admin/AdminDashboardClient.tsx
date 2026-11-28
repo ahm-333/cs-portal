@@ -736,17 +736,18 @@ export function AdminDashboardClient({
   return (
     <div
       dir="rtl"
-      className="min-h-screen w-full flex"
-      style={{ background: "var(--bg-canvas)" }}
+      className="relative min-h-screen w-full flex"
+      style={{ background: "var(--atelier-bg)" }}
     >
       {/* Desktop Collapsible Right Sidebar */}
       <aside
-        className={`hidden lg:flex flex-col shrink-0 sticky top-0 h-screen border-l transition-all duration-200 z-30 ${
+        className={`hidden lg:flex flex-col shrink-0 sticky top-0 h-screen border-l transition-[width] duration-200 z-30 ${
           sidebarCollapsed ? "w-[72px]" : "w-[248px]"
         }`}
         style={{
-          background: "var(--bg-surface)",
+          background: "var(--bg-surface-elevated, var(--bg-surface))",
           borderColor: "var(--border-soft)",
+          boxShadow: "var(--shadow-card)",
         }}
       >
         {renderSidebarInner(sidebarCollapsed)}
@@ -766,7 +767,7 @@ export function AdminDashboardClient({
           <aside
             className="w-[268px] max-w-[82vw] h-full border-l shadow-2xl"
             style={{
-              background: "var(--bg-surface)",
+              background: "var(--bg-surface-elevated, var(--bg-surface))",
               borderColor: "var(--border-strong)",
             }}
           >
@@ -783,6 +784,7 @@ export function AdminDashboardClient({
           style={{
             background: "var(--atelier-topbar-bg, var(--bg-surface))",
             borderColor: "var(--border-soft)",
+            boxShadow: "var(--atelier-topbar-shadow)",
           }}
         >
           <div className="max-w-[1600px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2.5 sm:gap-4">

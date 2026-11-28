@@ -1078,12 +1078,13 @@ export default function CourseWorkspaceClient({
   return (
     <div
       className="relative flex min-h-screen w-full flex-1 flex-col"
-      style={{ background: "var(--bg-canvas)" }}
+      style={{ background: "var(--atelier-bg)" }}
     >
-      {/* Subtle Dual Atelier Dot Matrix Canvas Backdrop */}
+      {/* Pure GPU Sunlit Atmospheric Backdrop + Crisp Dot Matrix (Zero Blur Repaint Cost) */}
+      <div aria-hidden="true" className="atelier-page-backdrop" />
       <div
         aria-hidden="true"
-        className="atelier-blueprint-grid pointer-events-none fixed inset-0 z-0 opacity-75"
+        className="atelier-blueprint-grid pointer-events-none fixed inset-0 z-0 opacity-85"
       />
 
       {/* ==================== FULL-WIDTH CONCEPT A TOPBAR ==================== */}
@@ -1092,6 +1093,7 @@ export default function CourseWorkspaceClient({
         style={{
           background: "var(--atelier-topbar-bg)",
           borderColor: "var(--atelier-topbar-border)",
+          boxShadow: "var(--atelier-topbar-shadow)",
         }}
       >
         {/* DESKTOP TOPBAR (lg+) */}

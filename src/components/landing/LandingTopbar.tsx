@@ -55,60 +55,62 @@ export function LandingTopbar() {
   const isDark = theme === "dark";
   const lastVisited = portal.lastVisited;
 
-  // Dual Atelier Palette Tokens (Obsidian & Champagne vs Daylight Ivory Atelier)
+  // Dual Atelier Palette Tokens (Obsidian & Champagne vs Sunlit Alabaster Atelier)
   const barBg = isDark
     ? isScrolled
       ? "rgba(10, 12, 17, 0.9)"
       : "rgba(10, 12, 17, 0.72)"
     : isScrolled
-      ? "rgba(249, 247, 242, 0.94)"
-      : "rgba(244, 240, 230, 0.8)";
+      ? "rgba(255, 253, 249, 0.92)"
+      : "rgba(252, 249, 243, 0.78)";
 
   const barBorder = isDark
     ? isScrolled
       ? "rgba(216, 176, 122, 0.16)"
       : "rgba(255, 244, 226, 0.085)"
     : isScrolled
-      ? "rgba(22, 40, 71, 0.14)"
-      : "rgba(22, 40, 71, 0.1)";
+      ? "rgba(20, 39, 74, 0.14)"
+      : "rgba(20, 39, 74, 0.1)";
 
   const barShadow = isScrolled
     ? isDark
       ? "0 8px 28px rgba(0, 0, 0, 0.34)"
-      : "0 6px 24px rgba(18, 28, 45, 0.06)"
-    : "none";
+      : "0 4px 16px rgba(16, 32, 60, 0.06), 0 14px 36px -12px rgba(16, 32, 60, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.75)"
+    : isDark
+      ? "none"
+      : "inset 0 -1px 0 rgba(255, 255, 255, 0.65)";
 
   const pillBg = isDark
     ? "rgba(255, 245, 230, 0.055)"
-    : "rgba(22, 40, 71, 0.055)";
+    : "rgba(255, 255, 255, 0.82)";
 
   const activePillBg = isDark
     ? "rgba(216, 176, 122, 0.14)"
-    : "rgba(22, 40, 71, 0.09)";
+    : "linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 239, 230, 0.92) 100%)";
 
   const borderSoft = isDark
     ? "rgba(255, 245, 230, 0.1)"
-    : "rgba(22, 40, 71, 0.12)";
+    : "rgba(20, 39, 74, 0.13)";
 
   const borderMid = isDark
     ? "rgba(216, 176, 122, 0.24)"
-    : "rgba(22, 40, 71, 0.18)";
+    : "rgba(20, 39, 74, 0.2)";
 
-  const textMain = isDark ? "#f6f4ef" : "#131c2b";
-  const textSub = isDark ? "rgba(220, 215, 206, 0.82)" : "#334157";
-  const textMuted = isDark ? "rgba(160, 155, 146, 0.8)" : "#5d6a7f";
-  const avatarRingColor = isDark ? "#d8b07a" : "#15664b";
-  const liveDotColor = isDark ? "#6ec4a3" : "#15664b";
+  const textMain = isDark ? "#f6f4ef" : "#101b2e";
+  const textSub = isDark ? "rgba(220, 215, 206, 0.82)" : "#314057";
+  const textMuted = isDark ? "rgba(160, 155, 146, 0.8)" : "#56657d";
+  const avatarRingColor = isDark ? "#d8b07a" : "#c85c2d";
+  const liveDotColor = isDark ? "#6ec4a3" : "#126b4e";
 
   const ctaBg = isDark
     ? "linear-gradient(135deg, #d6a96c 0%, #b88749 100%)"
-    : "linear-gradient(135deg, #162847 0%, #0f1d36 100%)";
+    : "linear-gradient(135deg, #1d3c70 0%, #102344 100%)";
 
   const ctaText = isDark ? "#101115" : "#ffffff";
 
   const ctaShadow = isDark
     ? "0 8px 22px rgba(214, 169, 108, 0.26), inset 0 1px 0 rgba(255, 250, 240, 0.35)"
-    : "0 8px 22px rgba(22, 40, 71, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16)";
+    : "0 10px 24px -4px rgba(16, 35, 68, 0.32), 0 4px 12px -2px rgba(200, 92, 45, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.24)";
 
   return (
     <header

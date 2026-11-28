@@ -707,63 +707,70 @@ export function InteractiveDeskHero() {
     }
   }, []);
 
-  // Dual Mode Palette Tokens (Dark: Obsidian & Champagne | Light: Rich Daylight Ivory + Navy Focal Jewel)
+  // Dual Mode Palette Tokens (Dark: Obsidian & Champagne | Light: Sunlit Alabaster, Royal Sapphire & Burnished Bronze)
   const bgGrad = isDark
     ? "linear-gradient(175deg, #08090c 0%, #111319 54%, #0a0c10 100%)"
-    : "linear-gradient(175deg, #f4f0e6 0%, #ebe5d8 56%, #e5dfd1 100%)";
+    : [
+        "radial-gradient(ellipse 68% 58% at 88% 12%, rgba(226, 134, 78, 0.24) 0%, rgba(226, 134, 78, 0.07) 44%, transparent 72%)",
+        "radial-gradient(ellipse 60% 56% at 14% 24%, rgba(38, 108, 196, 0.16) 0%, rgba(38, 108, 196, 0.04) 48%, transparent 74%)",
+        "radial-gradient(ellipse 50% 44% at 48% 96%, rgba(18, 136, 98, 0.12) 0%, transparent 68%)",
+        "linear-gradient(175deg, #faf7f0 0%, #f1ebe0 54%, #e9e1d2 100%)",
+      ].join(", ");
 
-  const dotColor = isDark ? "rgba(216, 176, 122, 0.14)" : "rgba(22, 40, 71, 0.14)";
+  const dotColor = isDark ? "rgba(216, 176, 122, 0.14)" : "rgba(23, 48, 90, 0.16)";
   const glowGrad = isDark
-    ? "radial-gradient(circle, rgba(216, 176, 122, 0.11) 0%, rgba(110, 196, 163, 0.08) 48%, transparent 72%)"
-    : "radial-gradient(circle, rgba(194, 94, 51, 0.1) 0%, rgba(21, 102, 75, 0.085) 48%, transparent 72%)";
+    ? "radial-gradient(closest-side, rgba(216, 176, 122, 0.12) 0%, rgba(110, 196, 163, 0.07) 52%, transparent 100%)"
+    : "radial-gradient(closest-side, rgba(208, 114, 58, 0.2) 0%, rgba(36, 108, 196, 0.13) 48%, rgba(18, 136, 98, 0.06) 74%, transparent 100%)";
 
-  const borderSoft = isDark ? "rgba(255, 245, 230, 0.085)" : "rgba(22, 40, 71, 0.11)";
-  const borderMid = isDark ? "rgba(216, 176, 122, 0.22)" : "rgba(22, 40, 71, 0.15)";
-  const textMain = isDark ? "#f6f4ef" : "#131c2b";
-  const textSub = isDark ? "rgba(220, 215, 206, 0.82)" : "#334157";
-  const textMuted = isDark ? "rgba(160, 155, 146, 0.8)" : "#5b677c";
-  const pillBg = isDark ? "rgba(255, 245, 230, 0.055)" : "rgba(22, 40, 71, 0.055)";
+  const borderSoft = isDark ? "rgba(255, 245, 230, 0.085)" : "rgba(20, 39, 74, 0.12)";
+  const borderMid = isDark ? "rgba(216, 176, 122, 0.22)" : "rgba(20, 39, 74, 0.18)";
+  const textMain = isDark ? "#f6f4ef" : "#101b2e";
+  const textSub = isDark ? "rgba(220, 215, 206, 0.82)" : "#314057";
+  const textMuted = isDark ? "rgba(160, 155, 146, 0.8)" : "#55647c";
+  const pillBg = isDark
+    ? "rgba(255, 245, 230, 0.055)"
+    : "linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(250, 245, 236, 0.86) 100%)";
 
   const titleGrad = isDark
     ? "linear-gradient(270deg, #e7c694 0%, #f7e8d0 46%, #79d2ad 100%)"
-    : "linear-gradient(270deg, #c25e33 0%, #162847 54%, #15664b 100%)";
+    : "linear-gradient(270deg, #c85c2d 0%, #17305a 50%, #126b4e 100%)";
 
   const ctaBg = isDark
     ? "linear-gradient(135deg, #d6a96c 0%, #b88749 100%)"
-    : "linear-gradient(135deg, #162847 0%, #0e1c34 100%)";
+    : "linear-gradient(135deg, #1d3c70 0%, #102344 100%)";
   const ctaText = isDark ? "#101115" : "#ffffff";
   const ctaShadow = isDark
     ? "0 10px 28px rgba(214, 169, 108, 0.28), inset 0 1px 0 rgba(255, 250, 240, 0.35)"
-    : "0 12px 28px rgba(22, 40, 71, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16)";
+    : "0 16px 34px -6px rgba(16, 35, 68, 0.36), 0 6px 18px -4px rgba(200, 92, 45, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.26)";
 
-  const accent1 = isDark ? "#d8b07a" : "#15664b";
-  const accent3 = isDark ? "#b4a7d6" : "#162847";
+  const accent1 = isDark ? "#d8b07a" : "#c85c2d";
+  const accent3 = isDark ? "#b4a7d6" : "#17305a";
 
-  const ringOuter = isDark ? "rgba(216, 176, 122, 0.18)" : "rgba(22, 40, 71, 0.16)";
-  const ringInner = isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(22, 40, 71, 0.11)";
-  const tickColor = isDark ? "rgba(216, 176, 122, 0.32)" : "rgba(22, 40, 71, 0.26)";
-  const needleColor = isDark ? "#d8b07a" : "#162847";
+  const ringOuter = isDark ? "rgba(216, 176, 122, 0.18)" : "rgba(23, 48, 90, 0.2)";
+  const ringInner = isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(23, 48, 90, 0.13)";
+  const tickColor = isDark ? "rgba(216, 176, 122, 0.32)" : "rgba(23, 48, 90, 0.3)";
+  const needleColor = isDark ? "#d8b07a" : "#c85c2d";
 
-  // Center Lens: Obsidian in Dark Mode | Deep Architectural Navy Focal Jewel in Light Mode
+  // Center Lens: Obsidian in Dark Mode | Luminous Royal Sapphire Focal Jewel in Light Mode
   const coreBg = isDark
     ? "radial-gradient(circle at 36% 18%, #1e222c 0%, #0d0f14 78%)"
-    : "radial-gradient(circle at 35% 20%, #1d3257 0%, #0e1a30 82%)";
+    : "radial-gradient(circle at 30% 16%, #294c86 0%, #162d54 52%, #0a162b 100%)";
   const coreBorder = isDark
     ? "rgba(216, 176, 122, 0.28)"
-    : "rgba(255, 255, 255, 0.15)";
+    : "rgba(243, 214, 165, 0.38)";
   const coreHalo = isDark
     ? "rgba(216, 176, 122, 0.045)"
-    : "rgba(22, 40, 71, 0.065)";
+    : "rgba(23, 48, 90, 0.08)";
   const coreShadow = isDark
     ? `0 32px 72px rgba(0, 0, 0, 0.68), 0 0 0 11px ${coreHalo}`
-    : `0 28px 60px rgba(14, 26, 48, 0.28), 0 6px 18px rgba(194, 94, 51, 0.1), 0 0 0 11px ${coreHalo}`;
+    : `0 34px 72px -8px rgba(12, 26, 52, 0.38), 0 14px 32px -6px rgba(200, 92, 45, 0.2), 0 0 0 12px ${coreHalo}, inset 0 1px 0 rgba(255, 255, 255, 0.22)`;
   const rimGlint = isDark
     ? "linear-gradient(90deg, transparent 10%, rgba(245, 224, 188, 0.65) 50%, transparent 90%)"
-    : "linear-gradient(90deg, transparent 10%, rgba(255, 255, 255, 0.58) 50%, transparent 90%)";
+    : "linear-gradient(90deg, transparent 10%, rgba(246, 222, 180, 0.85) 50%, transparent 90%)";
 
   const stepperBg = isDark
     ? "rgba(16, 18, 24, 0.78)"
-    : "rgba(255, 255, 255, 0.88)";
+    : "linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 245, 236, 0.92) 100%)";
 
   // Per-station number badge palette when inactive (uniform node surface across all 4 stations!)
   const getInactiveNumStyle = (id: PillarId) => {
@@ -824,21 +831,21 @@ export function InteractiveDeskHero() {
         }}
       />
 
-      {/* Tactile Paper / Obsidian Micro-Grain */}
+      {/* Tactile Paper / Obsidian Micro-Grain (Desktop only for silky 60fps mobile scroll) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="hidden md:block pointer-events-none absolute inset-0"
         style={{
-          opacity: isDark ? 0.03 : 0.035,
+          opacity: isDark ? 0.03 : 0.026,
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
         }}
       />
 
-      {/* Restrained Ambient Glow Behind Study Dial */}
+      {/* Pure GPU Ambient Glow Behind Study Dial (Zero Gaussian Blur Repaint Cost) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[12%] left-[8%] w-[340px] h-[340px] lg:w-[560px] lg:h-[560px] rounded-full blur-[56px]"
+        className="pointer-events-none absolute top-[6%] left-[4%] w-[400px] h-[400px] lg:w-[680px] lg:h-[680px] rounded-full"
         style={{ background: glowGrad }}
       />
 
@@ -1079,28 +1086,30 @@ export function InteractiveDeskHero() {
                 const nodeBg = isActive
                   ? isDark
                     ? "rgba(29, 31, 40, 0.98)"
-                    : "#162847"
+                    : "linear-gradient(135deg, #1d3c70 0%, #0f2140 100%)"
                   : isDark
                     ? isHovered
                       ? "rgba(25, 28, 36, 0.96)"
                       : "rgba(19, 21, 27, 0.92)"
-                    : "#ffffff";
+                    : isHovered
+                      ? "linear-gradient(180deg, #ffffff 0%, #fdf6ea 100%)"
+                      : "linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(251, 247, 239, 0.95) 100%)";
 
                 const nodeBorder = isActive
                   ? isDark
                     ? "rgba(216, 176, 122, 0.72)"
-                    : "#162847"
+                    : "rgba(243, 214, 165, 0.56)"
                   : isHovered
                     ? isDark
                       ? "rgba(216, 176, 122, 0.48)"
-                      : "rgba(22, 40, 71, 0.34)"
+                      : "rgba(200, 92, 45, 0.42)"
                     : borderMid;
 
                 const nodeTitleColor = isActive ? "#ffffff" : textMain;
                 const nodeSubColor = isActive
                   ? isDark
                     ? "rgba(226, 220, 210, 0.82)"
-                    : "rgba(226, 232, 240, 0.86)"
+                    : "rgba(226, 234, 248, 0.88)"
                   : textMuted;
 
                 const numStyle = isActive
@@ -1110,22 +1119,22 @@ export function InteractiveDeskHero() {
                         color: "#eed2a4",
                       }
                     : {
-                        background: "rgba(122, 211, 181, 0.22)",
-                        color: "#8ce2c4",
+                        background: "rgba(243, 214, 165, 0.22)",
+                        color: "#f6deb4",
                       }
                   : getInactiveNumStyle(pillar.id);
 
                 const nodeShadow = isActive
                   ? isDark
                     ? `0 14px 34px rgba(0, 0, 0, 0.54), 0 0 0 4px ${coreHalo}`
-                    : `0 14px 30px rgba(22, 40, 71, 0.26), 0 0 0 4px ${coreHalo}`
+                    : `0 18px 36px -6px rgba(15, 33, 64, 0.34), 0 6px 18px -4px rgba(200, 92, 45, 0.22), 0 0 0 4px rgba(23, 48, 90, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.24)`
                   : isHovered
                     ? isDark
                       ? "0 16px 36px rgba(0, 0, 0, 0.56)"
-                      : "0 14px 32px rgba(18, 28, 45, 0.14)"
+                      : "0 18px 36px -6px rgba(18, 38, 72, 0.18), 0 6px 16px -4px rgba(200, 92, 45, 0.14), inset 0 1px 0 #ffffff"
                     : isDark
                       ? "0 14px 34px rgba(0, 0, 0, 0.48)"
-                      : "0 10px 26px rgba(18, 28, 45, 0.1)";
+                      : "0 2px 4px rgba(15, 29, 54, 0.06), 0 12px 28px -6px rgba(18, 38, 72, 0.14), inset 0 1px 0 #ffffff";
 
                 return (
                   <button
@@ -1218,7 +1227,7 @@ export function InteractiveDeskHero() {
                 color: textMuted,
                 boxShadow: isDark
                   ? "0 8px 20px rgba(0, 0, 0, 0.25)"
-                  : "0 6px 18px rgba(18, 28, 45, 0.07)",
+                  : "0 2px 4px rgba(15, 29, 54, 0.05), 0 10px 24px -6px rgba(18, 38, 72, 0.12), inset 0 1px 0 #ffffff",
               }}
             >
               <button

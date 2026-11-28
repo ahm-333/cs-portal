@@ -895,20 +895,11 @@ export default function LoginPage() {
       className="min-h-screen flex flex-col w-full relative overflow-x-clip"
       style={{ background: "var(--atelier-bg)" }}
     >
-      {/* Subtle Dual Atelier Dot Matrix & Ambient Glows */}
+      {/* Pure GPU Sunlit Atmospheric Backdrop + Crisp Dot Matrix (Zero Blur Repaint Cost) */}
+      <div aria-hidden="true" className="atelier-page-backdrop" />
       <div
         aria-hidden="true"
-        className="atelier-blueprint-grid fixed inset-0 z-0 opacity-75"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed -top-28 -right-24 w-[420px] h-[420px] rounded-full blur-3xl z-0"
-        style={{ background: "var(--atelier-glow-a)" }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed bottom-0 -left-24 w-[380px] h-[380px] rounded-full blur-3xl z-0"
-        style={{ background: "var(--atelier-glow-b)" }}
+        className="atelier-blueprint-grid fixed inset-0 z-0 opacity-85"
       />
 
       {/* Full-Width Atelier Topbar */}
@@ -917,6 +908,7 @@ export default function LoginPage() {
         style={{
           background: "var(--atelier-topbar-bg)",
           borderColor: "var(--atelier-topbar-border)",
+          boxShadow: "var(--atelier-topbar-shadow)",
         }}
       >
         <div className="max-w-[1360px] mx-auto px-4 md:px-6 lg:px-10 h-15 md:h-16 flex items-center justify-between gap-3">

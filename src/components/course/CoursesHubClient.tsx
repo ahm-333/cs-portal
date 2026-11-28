@@ -894,17 +894,17 @@ export function CoursesHubClient({
   // Dual Atelier Topbar Tokens
   const topbarBg = isDark
     ? "rgba(9, 10, 13, 0.86)"
-    : "rgba(249, 247, 242, 0.9)";
+    : "rgba(255, 253, 249, 0.88)";
   const topbarBorder = isDark
     ? "rgba(255, 244, 226, 0.085)"
-    : "rgba(22, 40, 71, 0.11)";
+    : "rgba(20, 39, 74, 0.12)";
   const utilBg = isDark
     ? "rgba(255, 245, 230, 0.055)"
-    : "rgba(22, 40, 71, 0.055)";
+    : "rgba(255, 255, 255, 0.86)";
   const utilBorder = isDark
     ? "rgba(255, 245, 230, 0.1)"
-    : "rgba(22, 40, 71, 0.12)";
-  const avatarRing = isDark ? "#d8b07a" : "#15664b";
+    : "rgba(20, 39, 74, 0.14)";
+  const avatarRing = isDark ? "#d8b07a" : "#c85c2d";
 
   const filterPillStyle = (isActive: boolean, warm = false) => {
     if (isActive) {
@@ -912,46 +912,48 @@ export function CoursesHubClient({
         return {
           background: isDark
             ? "rgba(216, 176, 122, 0.18)"
-            : "rgba(194, 94, 51, 0.13)",
+            : "linear-gradient(135deg, #fdece3 0%, #f9dfd1 100%)",
           borderColor: isDark
             ? "rgba(216, 176, 122, 0.45)"
-            : "rgba(194, 94, 51, 0.35)",
-          color: isDark ? "#eed2a4" : "#9a421c",
+            : "rgba(200, 92, 45, 0.44)",
+          color: isDark ? "#eed2a4" : "#943a15",
+          boxShadow: isDark
+            ? "none"
+            : "0 6px 16px -4px rgba(200, 92, 45, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
         };
       }
       return {
-        background: isDark ? "#d8b07a" : "#162847",
-        borderColor: isDark ? "#d8b07a" : "#162847",
+        background: isDark
+          ? "#d8b07a"
+          : "linear-gradient(135deg, #1d3c70 0%, #102344 100%)",
+        borderColor: isDark ? "#d8b07a" : "rgba(238, 206, 155, 0.42)",
         color: isDark ? "#101115" : "#ffffff",
+        boxShadow: isDark
+          ? "0 6px 18px rgba(216, 176, 122, 0.22)"
+          : "0 10px 22px -6px rgba(16, 35, 68, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22)",
       };
     }
     return {
-      background: isDark ? "rgba(18, 20, 27, 0.85)" : "rgba(255, 255, 255, 0.86)",
+      background: isDark
+        ? "rgba(18, 20, 27, 0.85)"
+        : "linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 246, 238, 0.92) 100%)",
       borderColor: "var(--border-soft)",
       color: "var(--text-secondary)",
+      boxShadow: isDark ? "none" : "var(--shadow-pill)",
     };
   };
 
   return (
     <div
       className="relative flex-1 flex flex-col w-full min-h-screen"
-      style={{ background: "var(--bg-canvas)" }}
+      style={{ background: "var(--atelier-bg)" }}
     >
-      {/* Subtle Dot Matrix Atmospheric Canvas */}
+      {/* Pure GPU Sunlit Atmospheric Canvas + Crisp Dot Matrix (Zero Blur Repaint Cost) */}
+      <div aria-hidden="true" className="atelier-page-backdrop" />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-      >
-        <div className="atelier-blueprint-grid absolute inset-0 opacity-90" />
-        <div
-          className="absolute -top-32 right-1/4 w-[520px] h-[360px] rounded-full blur-3xl opacity-70"
-          style={{ background: "var(--atelier-glow-a)" }}
-        />
-        <div
-          className="absolute top-40 left-1/5 w-[420px] h-[320px] rounded-full blur-3xl opacity-60"
-          style={{ background: "var(--atelier-glow-b)" }}
-        />
-      </div>
+        className="atelier-blueprint-grid pointer-events-none fixed inset-0 z-0 opacity-90"
+      />
 
       {/* Global Broadcast Announcement Strip */}
       <div className="relative z-30">
@@ -964,6 +966,7 @@ export function CoursesHubClient({
         style={{
           background: topbarBg,
           borderColor: topbarBorder,
+          boxShadow: "var(--atelier-topbar-shadow)",
         }}
       >
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-3">
@@ -1550,25 +1553,27 @@ export function CoursesHubClient({
                 return (
                   <article
                     key={course.id}
-                    className="rounded-[20px] border overflow-hidden transition-all duration-200"
+                    className="sapphire-rim rounded-[20px] border overflow-hidden transition-[border-color,box-shadow,background-color] duration-200"
                     style={{
                       background: isExpanded
                         ? isDark
                           ? "linear-gradient(160deg, #161a24 0%, #101218 100%)"
-                          : "#ffffff"
+                          : "linear-gradient(160deg, #ffffff 0%, #fdf6ea 100%)"
                         : isDark
                           ? "rgba(17, 19, 25, 0.9)"
-                          : "rgba(255, 255, 255, 0.9)",
+                          : "linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(252, 248, 240, 0.94) 100%)",
                       borderColor: isExpanded
                         ? isDark
                           ? "rgba(216, 176, 122, 0.42)"
-                          : "rgba(22, 40, 71, 0.32)"
+                          : "rgba(200, 92, 45, 0.44)"
                         : "var(--border-soft)",
                       boxShadow: isExpanded
                         ? isDark
                           ? "0 16px 38px rgba(0, 0, 0, 0.45)"
-                          : "0 14px 34px rgba(18, 28, 45, 0.1)"
-                        : "none",
+                          : "0 4px 10px -2px rgba(15, 29, 54, 0.06), 0 20px 44px -10px rgba(18, 38, 72, 0.17), 0 8px 20px -8px rgba(200, 92, 45, 0.16), inset 0 1px 0 #ffffff"
+                        : isDark
+                          ? "none"
+                          : "0 2px 4px rgba(15, 29, 54, 0.05), 0 10px 26px -8px rgba(18, 38, 72, 0.11), inset 0 1px 0 #ffffff",
                     }}
                   >
                     {/* Card Header Toggle Button */}
@@ -1929,22 +1934,24 @@ export function CoursesHubClient({
                   const rowBg = isSelected
                     ? isDark
                       ? "rgba(24, 27, 36, 0.96)"
-                      : "#ffffff"
+                      : "linear-gradient(160deg, #ffffff 0%, #fdf6ea 100%)"
                     : isDark
                       ? "rgba(15, 17, 23, 0.84)"
-                      : "rgba(255, 255, 255, 0.78)";
+                      : "linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 248, 240, 0.9) 100%)";
 
                   const rowBorder = isSelected
                     ? isDark
                       ? "rgba(216, 176, 122, 0.48)"
-                      : "rgba(22, 40, 71, 0.34)"
+                      : "rgba(200, 92, 45, 0.44)"
                     : "var(--border-soft)";
 
                   const rowShadow = isSelected
                     ? isDark
                       ? "0 14px 34px rgba(0, 0, 0, 0.42)"
-                      : "0 14px 34px rgba(18, 28, 45, 0.09)"
-                    : "none";
+                      : "0 4px 10px -2px rgba(15, 29, 54, 0.06), 0 18px 42px -10px rgba(18, 38, 72, 0.16), 0 8px 22px -8px rgba(200, 92, 45, 0.16), inset 0 1px 0 #ffffff"
+                    : isDark
+                      ? "none"
+                      : "0 2px 4px rgba(15, 29, 54, 0.045), 0 8px 22px -8px rgba(18, 38, 72, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96)";
 
                   return (
                     <button
@@ -1954,7 +1961,7 @@ export function CoursesHubClient({
                       onFocus={() => setSelectedCourseId(course.id)}
                       onClick={() => handleSelectCourse(course.id)}
                       aria-pressed={isSelected}
-                      className="group relative w-full text-right rounded-2xl border p-4 flex items-center gap-4 transition-all duration-200 cursor-pointer overflow-hidden hover:border-[var(--border-strong)]"
+                      className="group relative w-full text-right rounded-2xl border p-4 flex items-center gap-4 transition-[transform,border-color,box-shadow,background-color] duration-200 hover:-translate-y-0.5 cursor-pointer overflow-hidden hover:border-[var(--border-strong)]"
                       style={{
                         background: rowBg,
                         borderColor: rowBorder,
@@ -1973,9 +1980,11 @@ export function CoursesHubClient({
                           damping: 34,
                         }}
                         aria-hidden="true"
-                        className="hidden lg:block absolute right-0 top-3 bottom-3 w-[3px] rounded-l-full"
+                        className="hidden lg:block absolute right-0 top-3 bottom-3 w-[3.5px] rounded-l-full"
                         style={{
-                          background: isDark ? "#d8b07a" : "#162847",
+                          background: isDark
+                            ? "#d8b07a"
+                            : "linear-gradient(180deg, #c85c2d 0%, #17305a 100%)",
                         }}
                       />
                     )}
@@ -2131,10 +2140,10 @@ export function CoursesHubClient({
                         }
                       : {
                           background:
-                            "linear-gradient(165deg, #1a2f52 0%, #0d1a30 100%)",
-                          borderColor: "rgba(22, 40, 71, 0.32)",
+                            "radial-gradient(circle at 86% 10%, rgba(235, 186, 120, 0.22) 0%, transparent 46%), radial-gradient(circle at 12% 92%, rgba(110, 196, 163, 0.16) 0%, transparent 48%), linear-gradient(165deg, #213e70 0%, #122444 54%, #0b162b 100%)",
+                          borderColor: "rgba(238, 206, 155, 0.34)",
                           boxShadow:
-                            "0 26px 56px rgba(18, 28, 45, 0.22), 0 4px 16px rgba(194, 94, 51, 0.08)",
+                            "0 30px 68px -12px rgba(14, 28, 56, 0.36), 0 12px 28px -6px rgba(200, 92, 45, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.2)",
                         }
                   }
                 >
@@ -2184,12 +2193,13 @@ export function CoursesHubClient({
 
         {/* Quiet Bottom Editorial Strip */}
         <section
-          className="rounded-2xl border px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5"
+          className="sapphire-rim rounded-2xl border px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5"
           style={{
             background: isDark
               ? "rgba(17, 19, 25, 0.72)"
-              : "rgba(255, 255, 255, 0.72)",
+              : "linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(251, 247, 239, 0.92) 100%)",
             borderColor: "var(--border-soft)",
+            boxShadow: isDark ? "none" : "var(--shadow-card)",
           }}
         >
           <div className="space-y-0.5">

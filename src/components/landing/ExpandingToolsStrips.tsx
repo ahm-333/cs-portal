@@ -176,52 +176,61 @@ const DARK_PALETTE: ThreadPalette = {
 };
 
 const LIGHT_PALETTE: ThreadPalette = {
-  bgGrad: "linear-gradient(175deg, #faf8f3 0%, #f3efe6 56%, #ece7dc 100%)",
-  gridLine: "rgba(22, 40, 71, 0.045)",
-  glowA: "rgba(194, 94, 51, 0.085)",
-  glowB: "rgba(21, 102, 75, 0.075)",
-  cardBg: "#ffffff",
-  cardActiveBg: "#ffffff",
-  cardIdleShadow: "0 14px 36px rgba(18, 28, 45, 0.08)",
+  bgGrad: [
+    "radial-gradient(ellipse 68% 48% at 88% 12%, rgba(224, 132, 74, 0.2) 0%, rgba(224, 132, 74, 0.05) 45%, transparent 74%)",
+    "radial-gradient(ellipse 62% 52% at 10% 34%, rgba(36, 108, 196, 0.145) 0%, rgba(36, 108, 196, 0.04) 48%, transparent 74%)",
+    "radial-gradient(ellipse 58% 46% at 74% 88%, rgba(18, 134, 98, 0.125) 0%, transparent 70%)",
+    "linear-gradient(175deg, #faf7f0 0%, #f1ebe0 54%, #e9e1d2 100%)",
+  ].join(", "),
+  gridLine: "rgba(23, 48, 90, 0.062)",
+  glowA: "rgba(218, 118, 62, 0.18)",
+  glowB: "rgba(34, 112, 188, 0.13)",
+  cardBg:
+    "linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(252, 248, 241, 0.94) 100%)",
+  cardActiveBg:
+    "linear-gradient(160deg, #ffffff 0%, #fdf6ea 100%)",
+  cardIdleShadow:
+    "0 2px 4px rgba(15, 29, 54, 0.055), 0 14px 34px -8px rgba(18, 38, 72, 0.12), inset 0 1px 0 #ffffff",
   cardActiveShadow:
-    "0 20px 48px rgba(18, 28, 45, 0.12), 0 0 0 1px rgba(22, 40, 71, 0.08)",
+    "0 4px 10px -2px rgba(15, 29, 54, 0.07), 0 22px 48px -10px rgba(18, 38, 72, 0.17), 0 10px 24px -8px rgba(200, 92, 45, 0.16), inset 0 1px 0 #ffffff",
   cardHoverShadow:
-    "0 24px 54px rgba(18, 28, 45, 0.15), 0 0 0 1px rgba(194, 94, 51, 0.14)",
-  borderSoft: "rgba(22, 40, 71, 0.11)",
-  borderActive: "rgba(22, 40, 71, 0.28)",
-  borderHover: "rgba(194, 94, 51, 0.42)",
-  textMain: "#121c2e",
-  textSub: "#3b475c",
-  textMuted: "#5e6b80",
-  accent1: "#c25e33",
-  accent1Bright: "#9e4722",
-  accent2: "#15664b",
-  accent3: "#162847",
-  accentSummaryTag: "#c25e33",
-  threadTrack: "rgba(22, 40, 71, 0.13)",
-  threadFill: "linear-gradient(180deg, #162847 0%, #15664b 52%, #c25e33 100%)",
+    "0 6px 14px -2px rgba(15, 29, 54, 0.09), 0 28px 56px -12px rgba(18, 38, 72, 0.2), 0 12px 28px -8px rgba(200, 92, 45, 0.2), inset 0 1px 0 #ffffff",
+  borderSoft: "rgba(20, 39, 74, 0.12)",
+  borderActive: "rgba(200, 92, 45, 0.42)",
+  borderHover: "rgba(200, 92, 45, 0.56)",
+  textMain: "#101b2e",
+  textSub: "#314057",
+  textMuted: "#55647c",
+  accent1: "#c85c2d",
+  accent1Bright: "#9b4019",
+  accent2: "#126b4e",
+  accent3: "#17305a",
+  accentSummaryTag: "#c85c2d",
+  threadTrack: "rgba(23, 48, 90, 0.14)",
+  threadFill: "linear-gradient(180deg, #17305a 0%, #126b4e 52%, #c85c2d 100%)",
   threadGlow:
-    "0 0 14px rgba(194, 94, 51, 0.34), 0 0 6px rgba(21, 102, 75, 0.28)",
+    "0 0 16px rgba(200, 92, 45, 0.42), 0 0 8px rgba(18, 107, 78, 0.34)",
   nodeIdleBg: "#ffffff",
-  nodeIdleText: "rgba(94, 107, 128, 0.62)",
-  nodeIdleBorder: "rgba(22, 40, 71, 0.15)",
-  nodeDoneBg: "#e2f1eb",
-  nodeActiveBg: "#162847",
-  nodeActiveBorder: "#162847",
+  nodeIdleText: "rgba(85, 100, 124, 0.7)",
+  nodeIdleBorder: "rgba(20, 39, 74, 0.18)",
+  nodeDoneBg: "#dcf2e8",
+  nodeActiveBg: "linear-gradient(135deg, #1d3c70 0%, #0f2140 100%)",
+  nodeActiveBorder: "rgba(243, 214, 165, 0.65)",
   nodeActiveFg: "#ffffff",
-  nodeHalo: "rgba(22, 40, 71, 0.16)",
-  chipBg: "rgba(22, 40, 71, 0.055)",
-  innerBoxBg: "rgba(245, 241, 233, 0.92)",
-  playBg: "rgba(194, 94, 51, 0.12)",
-  playBorder: "rgba(194, 94, 51, 0.36)",
-  docCodeBg: "rgba(21, 102, 75, 0.15)",
-  docCodeBorder: "rgba(21, 102, 75, 0.36)",
-  quizOkBg: "rgba(21, 102, 75, 0.13)",
-  summaryPillBg: "rgba(194, 94, 51, 0.11)",
-  summaryPillBorder: "rgba(194, 94, 51, 0.28)",
-  summaryPillText: "#a94b24",
+  nodeHalo: "rgba(200, 92, 45, 0.16)",
+  chipBg: "rgba(255, 255, 255, 0.85)",
+  innerBoxBg:
+    "linear-gradient(180deg, rgba(248, 244, 236, 0.96) 0%, rgba(241, 235, 224, 0.92) 100%)",
+  playBg: "rgba(200, 92, 45, 0.14)",
+  playBorder: "rgba(200, 92, 45, 0.4)",
+  docCodeBg: "rgba(18, 107, 78, 0.16)",
+  docCodeBorder: "rgba(18, 107, 78, 0.4)",
+  quizOkBg: "rgba(18, 107, 78, 0.15)",
+  summaryPillBg: "rgba(200, 92, 45, 0.13)",
+  summaryPillBorder: "rgba(200, 92, 45, 0.32)",
+  summaryPillText: "#9b4019",
   specularTop:
-    "linear-gradient(90deg, transparent 8%, rgba(22, 40, 71, 0.22) 50%, transparent 92%)",
+    "linear-gradient(90deg, transparent 6%, rgba(200, 92, 45, 0.48) 32%, rgba(255, 255, 255, 0.95) 50%, rgba(36, 108, 196, 0.4) 68%, transparent 94%)",
 };
 
 function getStationTagColor(idx: number, palette: ThreadPalette): string {
@@ -704,11 +713,11 @@ export function ExpandingToolsStrips() {
         aria-hidden="true"
       />
 
-      {/* Whisper-Soft Ambient Atelier Glow */}
+      {/* Pure GPU Ambient Atelier Light Wash (Zero Gaussian Blur Repaint Cost) */}
       <div
-        className="pointer-events-none absolute top-[20%] left-[20%] w-[520px] sm:w-[660px] h-[380px] sm:h-[480px] rounded-full blur-[58px]"
+        className="pointer-events-none absolute top-[14%] left-[12%] w-[620px] sm:w-[820px] h-[440px] sm:h-[580px] rounded-full"
         style={{
-          background: `radial-gradient(circle, ${palette.glowA} 0%, ${palette.glowB} 50%, transparent 74%)`,
+          background: `radial-gradient(closest-side, ${palette.glowA} 0%, ${palette.glowB} 52%, transparent 100%)`,
         }}
         aria-hidden="true"
       />

@@ -11,81 +11,116 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Core Daylight Ivory Atelier Palette (Light) */
-  --bg-canvas: #efeae0;
+  /* Core Sunlit Alabaster, Sapphire & Burnished Bronze Atelier Palette (Light) */
+  --bg-canvas: #f3eee4;
   --bg-surface: #ffffff;
-  --bg-subtle: #e6dfd2;
-  --bg-hover: #ebe5d8;
-  --border-soft: rgba(24, 38, 66, 0.12);
-  --border-strong: rgba(22, 40, 71, 0.24);
-  --text-primary: #131c2b;
-  --text-secondary: #374357;
-  --text-muted: #5d6a7f;
+  --bg-surface-elevated: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(252, 248, 241, 0.95) 100%);
+  --bg-subtle: #ebe4d6;
+  --bg-hover: #efe9dc;
+  --border-soft: rgba(20, 39, 74, 0.115);
+  --border-strong: rgba(20, 39, 74, 0.28);
+  --text-primary: #101b2e;
+  --text-secondary: #314057;
+  --text-muted: #56657d;
 
-  --brand-primary: #162847;
-  --brand-primary-hover: #0e1c33;
-  --brand-soft: #e4ecf7;
-  --brand-soft-text: #162847;
+  --brand-primary: #17305a;
+  --brand-primary-hover: #0e2040;
+  --brand-soft: #e2ecfb;
+  --brand-soft-text: #142c54;
 
-  --accent-warm: #c25e33;
-  --accent-warm-soft: #faece5;
-  --accent-warm-text: #8f3d1c;
+  --accent-warm: #c85c2d;
+  --accent-warm-soft: #fdece3;
+  --accent-warm-text: #943a15;
 
-  --danger-fg: #c25e33;
-  --danger-soft: #faece5;
+  --danger-fg: #c84b2d;
+  --danger-soft: #fdebe6;
 
-  --success-fg: #15664b;
-  --success-soft: #e0f1ea;
+  --success-fg: #126b4e;
+  --success-soft: #ddf3ea;
 
-  --hero-bg: #162847;
-  --hero-bg-end: #0d182d;
+  --hero-bg: #17305a;
+  --hero-bg-end: #0c1931;
 
-  --shadow-card: 0 2px 4px rgba(18, 28, 45, 0.04), 0 14px 36px rgba(18, 28, 45, 0.08);
-  --shadow-hover: 0 18px 42px rgba(18, 28, 45, 0.12);
+  /* Multi-Stop Architectural Elevation Shadows (Sapphire depth + subtle warm bounce + crisp top glass edge) */
+  --shadow-card:
+    0 1px 2px rgba(15, 29, 54, 0.055),
+    0 10px 26px -8px rgba(20, 42, 80, 0.11),
+    0 22px 46px -18px rgba(198, 92, 45, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --shadow-hover:
+    0 4px 10px -2px rgba(15, 29, 54, 0.08),
+    0 20px 44px -10px rgba(20, 42, 80, 0.17),
+    0 12px 28px -10px rgba(198, 92, 45, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 
-  /* Dedicated Landing / Atelier Tokens (Daylight Ivory) */
-  --atelier-bg: linear-gradient(175deg, #f4f0e6 0%, #ebe5d8 56%, #e5dfd1 100%);
-  --atelier-dot: rgba(22, 40, 71, 0.13);
-  --atelier-grid: rgba(22, 40, 71, 0.055);
-  --atelier-glow-a: rgba(194, 94, 51, 0.09);
-  --atelier-glow-b: rgba(21, 102, 75, 0.085);
+  /* Dedicated Landing / Atelier Tokens (Sunlit Alabaster Atelier — Pure GPU Radial Atmosphere) */
+  --atelier-bg:
+    radial-gradient(ellipse 68% 52% at 88% 6%, rgba(224, 134, 78, 0.2) 0%, rgba(224, 134, 78, 0.06) 44%, transparent 72%),
+    radial-gradient(ellipse 62% 50% at 10% 14%, rgba(44, 108, 196, 0.14) 0%, rgba(44, 108, 196, 0.04) 46%, transparent 74%),
+    radial-gradient(ellipse 56% 46% at 52% 96%, rgba(20, 138, 102, 0.11) 0%, transparent 70%),
+    linear-gradient(175deg, #f9f6ef 0%, #f1ebe0 52%, #ebe3d4 100%);
+  --atelier-dot: rgba(22, 45, 84, 0.145);
+  --atelier-grid: rgba(22, 45, 84, 0.06);
+  --atelier-glow-a: rgba(218, 118, 62, 0.22);
+  --atelier-glow-b: rgba(34, 116, 178, 0.16);
   --atelier-topbar-bg: rgba(255, 253, 249, 0.86);
-  --atelier-topbar-border: rgba(24, 38, 66, 0.12);
-  --atelier-topbar-shadow: 0 12px 30px rgba(18, 28, 45, 0.08);
-  --atelier-border-mid: rgba(24, 38, 66, 0.17);
-  --atelier-title-grad: linear-gradient(270deg, #c25e33 0%, #162847 56%, #15664b 100%);
-  --atelier-accent-1: #c25e33;
-  --atelier-accent-2: #15664b;
-  --atelier-accent-3: #162847;
-  --atelier-cta-bg: linear-gradient(135deg, #162847 0%, #0e1c33 100%);
+  --atelier-topbar-border: rgba(20, 39, 74, 0.115);
+  --atelier-topbar-shadow:
+    0 4px 14px rgba(16, 32, 60, 0.06),
+    0 14px 36px -12px rgba(16, 32, 60, 0.1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+  --atelier-border-mid: rgba(20, 39, 74, 0.18);
+  --atelier-title-grad: linear-gradient(270deg, #c85c2d 0%, #17305a 50%, #126b4e 100%);
+  --atelier-accent-1: #c85c2d;
+  --atelier-accent-2: #126b4e;
+  --atelier-accent-3: #17305a;
+  --atelier-cta-bg: linear-gradient(135deg, #1d3b6e 0%, #102242 100%);
   --atelier-cta-fg: #ffffff;
-  --atelier-cta-shadow: 0 12px 28px rgba(22, 40, 71, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  --atelier-sec-bg: rgba(255, 255, 255, 0.88);
-  --atelier-sec-fg: #162847;
-  --atelier-pill-bg: rgba(22, 40, 71, 0.06);
-  --atelier-rim-glint: linear-gradient(90deg, transparent 10%, rgba(255, 255, 255, 0.96) 50%, transparent 90%);
-  --atelier-ring-outer: rgba(22, 40, 71, 0.17);
-  --atelier-ring-inner: rgba(22, 40, 71, 0.11);
-  --atelier-tick-color: rgba(22, 40, 71, 0.26);
-  --atelier-core-bg: radial-gradient(circle at 35% 20%, #1d3257 0%, #0e1a30 82%);
-  --atelier-core-border: rgba(22, 40, 71, 0.24);
-  --atelier-core-halo: rgba(22, 40, 71, 0.055);
-  --atelier-core-shadow: 0 28px 60px rgba(18, 28, 45, 0.18), 0 4px 14px rgba(194, 94, 51, 0.08);
-  --atelier-node-bg: rgba(255, 255, 255, 0.97);
-  --atelier-node-active-bg: #162847;
-  --atelier-node-active-border: #162847;
+  --atelier-cta-shadow:
+    0 14px 32px -6px rgba(18, 40, 78, 0.34),
+    0 6px 16px -4px rgba(200, 92, 45, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  --atelier-sec-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(251, 247, 239, 0.9) 100%);
+  --atelier-sec-fg: #152d54;
+  --atelier-pill-bg: rgba(23, 48, 90, 0.065);
+  --atelier-rim-glint: linear-gradient(
+    90deg,
+    transparent 6%,
+    rgba(200, 92, 45, 0.42) 28%,
+    rgba(255, 255, 255, 0.98) 50%,
+    rgba(36, 102, 184, 0.36) 72%,
+    transparent 94%
+  );
+  --atelier-ring-outer: rgba(23, 48, 90, 0.2);
+  --atelier-ring-inner: rgba(23, 48, 90, 0.13);
+  --atelier-tick-color: rgba(23, 48, 90, 0.3);
+  --atelier-core-bg: radial-gradient(circle at 32% 18%, #27477d 0%, #152b50 54%, #0b162b 100%);
+  --atelier-core-border: rgba(238, 206, 155, 0.32);
+  --atelier-core-halo: rgba(23, 48, 90, 0.075);
+  --atelier-core-shadow:
+    0 32px 70px -10px rgba(14, 30, 58, 0.34),
+    0 12px 30px -6px rgba(200, 92, 45, 0.18),
+    0 0 0 1px rgba(255, 255, 255, 0.18);
+  --atelier-node-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(250, 246, 238, 0.95) 100%);
+  --atelier-node-active-bg: linear-gradient(135deg, #1d3b6e 0%, #0f2140 100%);
+  --atelier-node-active-border: rgba(238, 206, 155, 0.55);
   --atelier-node-active-fg: #ffffff;
-  --atelier-node-active-sub: rgba(226, 232, 240, 0.84);
+  --atelier-node-active-sub: rgba(226, 234, 248, 0.88);
   --atelier-node-paper-bg: #ffffff;
-  --atelier-node-paper-ink: #131c2b;
-  --atelier-node-paper-sub: #5d6a7f;
-  --atelier-node-shadow: 0 12px 28px rgba(18, 28, 45, 0.1);
-  --atelier-dock-bg: rgba(255, 253, 249, 0.94);
-  --atelier-dock-border: rgba(24, 38, 66, 0.12);
-  --atelier-dock-active-bg: rgba(22, 40, 71, 0.1);
-  --atelier-dock-active-fg: #162847;
-  --atelier-dock-shadow: 0 -8px 28px rgba(18, 28, 45, 0.08);
-  --atelier-grain-opacity: 0.035;
+  --atelier-node-paper-ink: #101b2e;
+  --atelier-node-paper-sub: #56657d;
+  --atelier-node-shadow:
+    0 2px 4px rgba(15, 29, 54, 0.06),
+    0 14px 32px -6px rgba(18, 38, 72, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  --atelier-dock-bg: rgba(255, 253, 249, 0.92);
+  --atelier-dock-border: rgba(20, 39, 74, 0.13);
+  --atelier-dock-active-bg: linear-gradient(180deg, rgba(23, 48, 90, 0.11) 0%, rgba(200, 92, 45, 0.07) 100%);
+  --atelier-dock-active-fg: #142c54;
+  --atelier-dock-shadow:
+    0 -6px 26px -4px rgba(16, 32, 60, 0.11),
+    0 -1px 0 rgba(255, 255, 255, 0.9);
+  --atelier-grain-opacity: 0.028;
 
   /* Backward-Compatibility Token Aliases */
   --bg: var(--bg-canvas);
@@ -118,22 +153,28 @@
   --code-border: rgba(255, 255, 255, 0.1);
 
   /* Editorial Subject Spines & Soft Tints (Legacy Compat) */
-  --tint-peach: #faece5;
-  --spine-peach: #c25e33;
-  --tint-mint: #e3f2ec;
-  --spine-mint: #1d6b52;
-  --tint-pink: #f4efe0;
+  --tint-peach: #fdece3;
+  --spine-peach: #c85c2d;
+  --tint-mint: #ddf3ea;
+  --spine-mint: #126b4e;
+  --tint-pink: #f6efe0;
   --spine-pink: #b47b18;
-  --tint-blue: #e7eef8;
-  --spine-blue: #1e355c;
-  --tint-purple: #efe9f8;
+  --tint-blue: #e2ecfb;
+  --spine-blue: #17305a;
+  --tint-purple: #efe9f9;
   --spine-purple: #5b4b8a;
-  --tint-sky: #e4f1f6;
-  --spine-sky: #1e5f7c;
-  --tint-ink: #171c26;
+  --tint-sky: #e0f1f8;
+  --spine-sky: #1a5f82;
+  --tint-ink: #101b2e;
 
-  --shadow-pill: 0 1px 4px rgba(18, 28, 45, 0.08);
-  --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.24);
+  --shadow-pill:
+    0 1px 3px rgba(15, 29, 54, 0.08),
+    0 6px 14px -4px rgba(18, 38, 72, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-modal:
+    0 8px 24px -4px rgba(14, 28, 54, 0.14),
+    0 30px 72px -12px rgba(14, 28, 54, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 html.dark,
@@ -143,6 +184,7 @@ html.dark,
   /* Core Obsidian & Champagne Atelier Palette (Dark) */
   --bg-canvas: #090a0d;
   --bg-surface: #12141b;
+  --bg-surface-elevated: #12141b;
   --bg-subtle: #181b24;
   --bg-hover: #1f232e;
   --border-soft: rgba(255, 245, 230, 0.085);
@@ -283,6 +325,17 @@ html.dark,
     overflow-x: clip;
   }
 
+  /* Sunlit Alabaster Global Canvas Atmosphere in Light Mode (Pure GPU Radial Gradients, Zero Blur Cost) */
+  html:not(.dark):not([data-theme="dark"]) body {
+    background-color: #f3eee4;
+    background-image:
+      radial-gradient(ellipse 72% 48% at 90% 4%, rgba(224, 134, 78, 0.16) 0%, transparent 66%),
+      radial-gradient(ellipse 66% 46% at 8% 12%, rgba(39, 104, 192, 0.12) 0%, transparent 68%),
+      radial-gradient(ellipse 58% 42% at 50% 94%, rgba(20, 138, 102, 0.09) 0%, transparent 66%),
+      linear-gradient(180deg, #f8f4ec 0%, #f1ebe0 55%, #eae2d3 100%);
+    background-attachment: scroll;
+  }
+
   :focus-visible {
     outline: 2.5px solid var(--brand-primary);
     outline-offset: 2px;
@@ -379,18 +432,18 @@ html.dark,
 }
 
 .surface-card {
-  background-color: var(--bg-surface);
+  background: var(--bg-surface-elevated, var(--bg-surface));
   border: 1px solid var(--border-soft);
   box-shadow: var(--shadow-card);
   transition:
-    transform 0.2s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.2s ease,
-    box-shadow 0.2s ease,
+    box-shadow 0.24s ease,
     background-color 0.22s ease;
 }
 
 .hover-lift:hover {
-  transform: translateY(-3px);
+  transform: translate3d(0, -3px, 0);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-hover);
 }
@@ -549,12 +602,33 @@ html.dark #scrollProgressBar,
    Dual Atelier Architectural Textures, Specular Rim & Scroll-Driven Motion
    ========================================================================== */
 
+/* Pure GPU-composited atmospheric backdrop (replaces heavy blur-3xl full-viewport repaints) */
+.atelier-page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  contain: strict;
+  background-image:
+    radial-gradient(ellipse 60% 42% at 86% 6%, rgba(224, 128, 72, 0.2) 0%, rgba(224, 128, 72, 0.05) 45%, transparent 72%),
+    radial-gradient(ellipse 56% 40% at 12% 14%, rgba(40, 108, 196, 0.145) 0%, rgba(40, 108, 196, 0.04) 48%, transparent 74%),
+    radial-gradient(ellipse 52% 38% at 50% 94%, rgba(18, 134, 98, 0.11) 0%, transparent 70%);
+}
+
+html.dark .atelier-page-backdrop,
+[data-theme="dark"] .atelier-page-backdrop {
+  background-image:
+    radial-gradient(ellipse 58% 40% at 84% 6%, rgba(216, 176, 122, 0.11) 0%, transparent 66%),
+    radial-gradient(ellipse 52% 38% at 16% 18%, rgba(110, 196, 163, 0.08) 0%, transparent 68%);
+}
+
 .atelier-blueprint-grid {
   background-image: radial-gradient(circle, var(--atelier-dot) 1px, transparent 1px);
   background-size: 26px 26px;
-  mask-image: radial-gradient(ellipse 82% 76% at 50% 45%, #000 32%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 82% 76% at 50% 45%, #000 32%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 78% at 50% 45%, #000 34%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 45%, #000 34%, transparent 100%);
   pointer-events: none;
+  contain: strict;
 }
 
 .atelier-card-hover {
@@ -566,7 +640,7 @@ html.dark #scrollProgressBar,
 }
 
 .atelier-card-hover:hover {
-  transform: translate3d(0, -2px, 0);
+  transform: translate3d(0, -3px, 0);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-hover);
 }
@@ -577,6 +651,13 @@ html.dark #scrollProgressBar,
   pointer-events: none;
 }
 
+@media (max-width: 767px) {
+  .atelier-grain,
+  .editorial-grain {
+    display: none;
+  }
+}
+
 .sapphire-rim {
   position: relative;
 }
@@ -585,9 +666,9 @@ html.dark #scrollProgressBar,
   content: "";
   position: absolute;
   top: 0;
-  left: 16%;
-  right: 16%;
-  height: 1px;
+  left: 12%;
+  right: 12%;
+  height: 1.5px;
   background: var(--atelier-rim-glint);
   pointer-events: none;
   z-index: 3;

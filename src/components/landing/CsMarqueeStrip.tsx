@@ -54,15 +54,17 @@ function RibbonGroup({ hidden = false }: { hidden?: boolean }) {
 }
 
 export function CsMarqueeStrip() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const groupRef = useRef<HTMLDivElement | null>(null);
   const hoveredRef = useRef(false);
 
-  // Ultra-calm, zero-skew, GPU-composited continuous drift with frame-rate-independent hover deceleration
+  // Ultra-calm, zero-skew, GPU-composited continuous drift with viewport visibility gating for 60fps efficiency
   useEffect(() => {
+    const section = sectionRef.current;
     const track = trackRef.current;
     const firstGroup = groupRef.current;
-    if (!track || !firstGroup) return;
+    if (!section || !track || !firstGroup) return;
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motionQuery.matches) {
@@ -71,12 +73,18 @@ export function CsMarqueeStrip() {
     }
 
     let rafId = 0;
+    let isVisible = true;
     let lastTime = performance.now();
     let x = 0;
     let speedFactor = 1;
     const BASE_SPEED_PX_PER_SEC = 22;
 
     const tick = (now: number) => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
+
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
@@ -97,14 +105,44 @@ export function CsMarqueeStrip() {
       rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    const startLoop = () => {
+      if (rafId || !isVisible) return;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const observer =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            (entries) => {
+              const entry = entries[0];
+              if (!entry) return;
+              isVisible = entry.isIntersecting;
+              if (isVisible) {
+                startLoop();
+              } else if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = 0;
+              }
+            },
+            { rootMargin: "120px 0px" }
+          )
+        : null;
+
+    observer?.observe(section);
+    startLoop();
+
+    return () => {
+      observer?.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
     <section
+      ref={sectionRef}
       aria-label="أركان المساحة الدراسية"
-      className="relative w-full overflow-hidden border-y border-[#1e355c]/[0.15] bg-white/55 py-3.5 sm:py-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-[2px] dark:border-[#fff5e6]/[0.09] dark:bg-[#fff5e6]/[0.025] dark:shadow-[inset_0_1px_0_rgba(238,210,164,0.06)]"
+      className="relative w-full overflow-hidden border-y border-[#17305a]/[0.14] bg-[linear-gradient(180deg,rgba(255,255,255,0.88)_0%,rgba(250,246,238,0.8)_100%)] py-3.5 sm:py-[15px] shadow-[inset_0_1px_0_rgba(255,255,255,0.96),0_10px_28px_-14px_rgba(18,38,72,0.12)] dark:border-[#fff5e6]/[0.09] dark:bg-none dark:bg-[#fff5e6]/[0.025] dark:shadow-[inset_0_1px_0_rgba(238,210,164,0.06)]"
       onMouseEnter={() => {
         hoveredRef.current = true;
       }}
