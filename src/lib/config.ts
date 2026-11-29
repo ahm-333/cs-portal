@@ -7,18 +7,18 @@ export interface SocialLinkItem {
 }
 
 export const SITE_CONFIG = {
-  name: "Eng. Ahmed Amir",
-  arabicName: "بوابة حاسبات",
-  tagline: "Eng. Ahmed Amir — بوابة حاسبات والذكاء الاصطناعي",
+  name: "A²",
+  arabicName: "A تربيع",
+  tagline: "A² (A تربيع) — مساحة مذاكرة هندسية لطلبة الحاسبات والذكاء الاصطناعي",
   description:
-    "منصة مذاكرة هندسية منظمة لطلبة الحاسبات والذكاء الاصطناعي تجمع بين الفيديوهات، المعامل التفاعلية، الملخصات بالأكواد ومعادلات الرياضة، والكويزات الفورية.",
-  instructorName: "Eng. Ahmed Amir",
+    "منصة A² (A تربيع) — مساحة مذاكرة هندسية منظمة لطلبة الحاسبات والذكاء الاصطناعي تجمع بين الفيديوهات، الشرح المقروء التفاعلي، الملخصات السريعة، والكويزات الفورية.",
+  instructorName: "م. أحمد أمير",
   instructorTitle: "AI · Zagazig University",
   instructorBio:
-    "مساحة مذاكرة هادية ومنظمة تجمع الفيديو، المعمل التفاعلي، الملخصات الواضحة، والكويزات عشان تذاكر بهدوء وتفهم صح.",
+    "مساحة مذاكرة هادية ومنظمة تجمع الفيديو، الشرح المقروء، الملخصات الواضحة، والكويزات عشان تذاكر بهدوء وتفهم صح.",
   universityBadge: "AI · Zagazig Univ.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  feedbackUrl: "mailto:support@cs-portal.dev?subject=CS%20Portal%20Feedback",
+  feedbackUrl: "mailto:support@cs-portal.dev?subject=A2%20Portal%20Feedback",
   socialLinks: [
     {
       id: "whatsapp",

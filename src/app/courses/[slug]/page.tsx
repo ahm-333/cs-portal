@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import {
@@ -12,6 +11,7 @@ import {
   PlayCircle,
   Sparkles,
 } from "lucide-react";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { BrandName } from "@/components/layout/BrandName";
 import { Footer } from "@/components/layout/Footer";
 import CourseWorkspaceClient from "@/components/lesson/CourseWorkspaceClient";
@@ -145,18 +145,10 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
           <div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <Link
               href="/courses"
-              className="flex items-center gap-2.5 min-w-0"
+              className="flex items-center gap-2.5 min-w-0 group"
               title="العودة لمكتبة المقررات"
             >
-              <div className="relative w-8 h-8 rounded-full overflow-hidden ring-[1.5px] ring-[#c25e33] shrink-0">
-                <Image
-                  src="/images/founder.jpg"
-                  alt="ENG. AHMED AMIR"
-                  fill
-                  sizes="32px"
-                  className="object-cover object-[50%_15%]"
-                />
-              </div>
+              <BrandLogo size="sm" />
               <BrandName size="md" className="truncate" />
             </Link>
 

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -33,6 +32,7 @@ import {
   UserPlus,
   XCircle,
 } from "lucide-react";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { BrandName } from "@/components/layout/BrandName";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomDock } from "@/components/layout/MobileBottomDock";
@@ -425,7 +425,7 @@ function StudentAcademicPass({
         <div className="relative z-10 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300/90">
           <span className="inline-flex items-center gap-1.5 font-bold">
             <ShieldCheck className="w-3.5 h-3.5 text-[#6ec4a3] shrink-0" />
-            <span>بطاقة طالب · بوابة م. أحمد أمير</span>
+            <span>بطاقة طالب · منصة A²</span>
           </span>
           <span className="font-mono-code text-[10px] tracking-widest uppercase text-[#e7c694]/80">
             TERM 2026
@@ -912,22 +912,9 @@ export default function LoginPage() {
         }}
       >
         <div className="max-w-[1360px] mx-auto px-4 md:px-6 lg:px-10 h-15 md:h-16 flex items-center justify-between gap-3">
-          {/* Right (RTL Start): Founder Avatar + Eng. Ahmed Amir | CS PORTAL */}
+          {/* Right (RTL Start): A² Dual-Theme Emblem + BrandName + CS · AI PORTAL */}
           <Link href="/" className="flex items-center gap-2.5 min-w-0 group">
-            <div
-              className="relative w-8 h-8 md:w-[34px] md:h-[34px] rounded-full overflow-hidden shrink-0 transition-transform duration-200 group-hover:scale-105"
-              style={{
-                border: `1.5px solid ${isDark ? "#d8b07a" : "#15664b"}`,
-              }}
-            >
-              <Image
-                src="/images/founder.jpg"
-                alt="Eng. Ahmed Amir"
-                fill
-                sizes="34px"
-                className="object-cover object-[50%_15%]"
-              />
-            </div>
+            <BrandLogo size="sm" />
 
             <BrandName size="md" />
 
@@ -941,7 +928,7 @@ export default function LoginPage() {
               className="hidden sm:inline-block font-mono-code text-[10px] font-bold tracking-[0.12em] uppercase whitespace-nowrap shrink-0"
               style={{ color: "var(--text-muted)" }}
             >
-              CS PORTAL
+              CS · AI PORTAL
             </span>
           </Link>
 

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -35,6 +34,7 @@ import {
   Workflow,
   X,
 } from "lucide-react";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { BrandName } from "@/components/layout/BrandName";
 import { BroadcastBanner } from "@/components/layout/BroadcastBanner";
 import { Footer } from "@/components/layout/Footer";
@@ -105,14 +105,6 @@ function getChaptersUnit(total: number): string {
   if (total === 2) return "فصلان";
   if (total >= 3 && total <= 10) return "فصول";
   return "فصل";
-}
-
-function getVideosLabel(count: number): string {
-  if (count === 0) return "قريباً";
-  if (count === 1) return "فيديو واحد";
-  if (count === 2) return "فيديوهان";
-  if (count >= 3 && count <= 10) return `${count} فيديوهات`;
-  return `${count} فيديو`;
 }
 
 function getUserInitials(name: string): string {
@@ -247,6 +239,7 @@ function CourseInspectorContent({
   isDark,
   onNavigate,
 }: CourseInspectorContentProps) {
+  const [chaptersOpen, setChaptersOpen] = useState(false);
   const totalLessons = lessons.length > 0 ? lessons.length : course.lesson_count;
   const isPreparedShell = totalLessons === 0;
 
@@ -329,39 +322,39 @@ function CourseInspectorContent({
   const pillars = [
     {
       icon: PlayCircle,
-      label: "فيديو الشرح",
-      value: getVideosLabel(lessons.length),
+      label: "فيديو",
+      value: isPreparedShell ? "قريباً" : `${lessons.length}`,
     },
     {
       icon: BookOpenText,
-      label: "اقرأ الفصل",
-      value: isPreparedShell ? "قريباً" : `${lessons.length} شرح مقروء`,
+      label: "مقروء",
+      value: isPreparedShell ? "قريباً" : `${lessons.length}`,
     },
     {
       icon: FileText,
-      label: "ملخص سريع",
-      value: isPreparedShell ? "قريباً" : `${lessons.length} ملخص سريع`,
+      label: "ملخص",
+      value: isPreparedShell ? "قريباً" : `${lessons.length}`,
     },
     {
       icon: HelpCircle,
-      label: "أسئلة وكويزات",
+      label: "أسئلة",
       value:
         totalQuestions > 0
-          ? `${totalQuestions} سؤال وكويز`
+          ? `${totalQuestions}`
           : isPreparedShell
             ? "قريباً"
-            : "كويزات تفاعلية",
+            : "✓",
     },
   ] as const;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5">
       {/* Header Row: Code + Year + Completion Badge */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2 flex-wrap">
           <span
             dir="ltr"
-            className="font-mono-code text-[11px] font-extrabold px-2.5 py-1 rounded-lg border"
+            className="font-mono-code text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg border"
             style={{
               background: isDark
                 ? "rgba(216, 176, 122, 0.13)"
@@ -382,7 +375,7 @@ function CourseInspectorContent({
 
         <span
           dir="ltr"
-          className="font-mono-code text-[11px] font-extrabold px-2.5 py-1 rounded-full"
+          className="font-mono-code text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full"
           style={{
             background: isPreparedShell
               ? "rgba(216, 176, 122, 0.14)"
@@ -400,264 +393,65 @@ function CourseInspectorContent({
         </span>
       </div>
 
-      {/* Course Title & Arabic Description */}
-      <div className="space-y-1.5">
-        <h2 className="font-en text-right text-[20px] sm:text-[22px] font-black tracking-tight text-white leading-snug">
+      {/* Course Title & Compact 2-Line Description */}
+      <div className="space-y-1">
+        <h2 className="font-en text-right text-[19px] sm:text-[21px] font-black tracking-tight text-white leading-snug">
           {course.title_en}
         </h2>
-        <div className="flex items-center gap-2 text-[13px] font-extrabold" style={{ color: accentGold }}>
+        <div
+          className="flex items-center gap-2 text-[12.5px] font-extrabold"
+          style={{ color: accentGold }}
+        >
           <span>{course.title}</span>
           {!isPreparedShell && (
             <>
               <span className="opacity-40">·</span>
-              <span className="text-[12px] font-semibold text-white/70 inline-flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5" />
+              <span className="text-[11.5px] font-semibold text-white/70 inline-flex items-center gap-1">
+                <Clock className="w-3 h-3" />
                 {course.duration_minutes} دقيقة
               </span>
             </>
           )}
         </div>
         {course.description && (
-          <p className="text-[12.5px] leading-relaxed text-white/72 pt-0.5">
+          <p className="text-[12px] leading-relaxed text-white/72 line-clamp-2 pt-0.5">
             {course.description}
           </p>
         )}
       </div>
 
-      {/* 4-Pillar Real Summary Grid */}
-      <div className="grid grid-cols-2 gap-2">
+      {/* Ultra-Compact Single-Row 4-Pillar Strip */}
+      <div className="grid grid-cols-4 gap-1.5">
         {pillars.map((pillar) => {
           const Icon = pillar.icon;
           return (
             <div
               key={pillar.label}
-              className="rounded-xl px-3 py-2.5 border flex items-center gap-2.5"
+              className="rounded-xl px-2 py-2 border flex flex-col items-center justify-center text-center gap-1"
               style={{
                 background: subtleSurface,
                 borderColor: subtleBorder,
               }}
             >
-              <div
-                className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                style={{
-                  background: "rgba(216, 176, 122, 0.12)",
-                  color: accentGold,
-                }}
-              >
-                <Icon className="w-3.5 h-3.5" />
+              <Icon className="w-3.5 h-3.5 shrink-0" style={{ color: accentGold }} />
+              <div className="font-mono-code text-[12px] font-black text-white leading-none">
+                {pillar.value}
               </div>
-              <div className="min-w-0">
-                <div className="text-[10.5px] font-bold text-white/55 truncate">
-                  {pillar.label}
-                </div>
-                <div className="text-[11.5px] font-extrabold text-white/95 truncate">
-                  {pillar.value}
-                </div>
+              <div className="text-[10px] font-bold text-white/60 leading-none">
+                {pillar.label}
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* Direct 1-Click Chapter List */}
-      <div className="space-y-2 pt-1">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[11.5px] font-extrabold text-white/85">
-            فصول المادة — اضغط للدخول مباشرة
-          </span>
-          {!isPreparedShell && (
-            <span className="font-mono-code text-[10.5px] font-bold text-white/55">
-              {completedCount}/{totalLessons}
-            </span>
-          )}
-        </div>
-
-        {lessons.length === 0 ? (
-          <div
-            className="rounded-2xl border border-dashed p-5 text-center space-y-1.5"
-            style={{
-              background: subtleSurface,
-              borderColor: subtleBorder,
-            }}
-          >
-            <div className="text-[13px] font-extrabold text-white">
-              جاري تجهيز فصول هذه المادة قريباً
-            </div>
-            <p className="text-[11.5px] text-white/65 leading-relaxed">
-              تقدر تقترح أولوية رفعها عشان نبدأ بيها في الدفعة الجاية.
-            </p>
-          </div>
-        ) : (
-          <div
-            data-lenis-prevent
-            className="space-y-1.5 max-h-[250px] overflow-y-auto pl-0.5"
-          >
-            {lessons.map((lesson, idx) => {
-              const num = String(idx + 1).padStart(2, "0");
-              const isCompleted = completedLessons.includes(lesson.id);
-              const isLastVisited = lastVisitedLessonId === lesson.id;
-              const isLocked =
-                course.is_paid && !isUnlocked && !lesson.is_free_preview;
-              const showFreeTag =
-                course.is_paid && !isUnlocked && lesson.is_free_preview;
-
-              const rowInner = (
-                <>
-                  {/* Status Indicator */}
-                  <span
-                    className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 font-mono-code text-[11px] font-extrabold transition-colors"
-                    style={
-                      isCompleted
-                        ? {
-                            background: "rgba(110, 196, 163, 0.2)",
-                            color: accentMint,
-                            border: "1px solid rgba(110, 196, 163, 0.35)",
-                          }
-                        : isLocked
-                          ? {
-                              background: "rgba(255, 255, 255, 0.05)",
-                              color: "rgba(255, 255, 255, 0.42)",
-                              border: "1px solid rgba(255, 255, 255, 0.08)",
-                            }
-                          : isLastVisited
-                            ? {
-                                background: "rgba(216, 176, 122, 0.22)",
-                                color: accentGold,
-                                border: "1px solid rgba(216, 176, 122, 0.55)",
-                              }
-                            : {
-                                background: "rgba(255, 255, 255, 0.07)",
-                                color: "rgba(255, 255, 255, 0.8)",
-                                border: "1px solid rgba(255, 255, 255, 0.1)",
-                              }
-                    }
-                  >
-                    {isCompleted ? (
-                      <Check className="w-3.5 h-3.5 stroke-[2.6]" />
-                    ) : isLocked ? (
-                      <Lock className="w-3 h-3" />
-                    ) : (
-                      num
-                    )}
-                  </span>
-
-                  {/* Chapter Title & Meta */}
-                  <div className="min-w-0 flex-1 text-right">
-                    <div className="flex items-center gap-1.5 min-w-0">
-                      <span
-                        className={`text-[12.5px] font-bold truncate ${
-                          isLocked ? "text-white/55" : "text-white/95"
-                        }`}
-                      >
-                        {lesson.title}
-                      </span>
-                      {showFreeTag && (
-                        <span
-                          className="shrink-0 text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-md"
-                          style={{
-                            background: "rgba(110, 196, 163, 0.18)",
-                            color: accentMint,
-                          }}
-                        >
-                          مجاني
-                        </span>
-                      )}
-                      {isLastVisited && !isCompleted && (
-                        <span
-                          className="shrink-0 text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-md"
-                          style={{
-                            background: "rgba(216, 176, 122, 0.2)",
-                            color: accentGold,
-                          }}
-                        >
-                          آخر فصل
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-2 text-[10.5px] text-white/48 mt-0.5">
-                      {lesson.duration_minutes ? (
-                        <span>{lesson.duration_minutes} دقيقة</span>
-                      ) : null}
-                      {lesson.duration_minutes && lesson.questionsCount > 0 ? (
-                        <span>·</span>
-                      ) : null}
-                      {lesson.questionsCount > 0 ? (
-                        <span>{lesson.questionsCount} سؤال</span>
-                      ) : null}
-                    </div>
-                  </div>
-
-                  {/* Trailing Arrow / Unlock Hint */}
-                  <span className="shrink-0 text-white/45 group-hover/ch:text-white transition-transform duration-200 group-hover/ch:-translate-x-0.5">
-                    {isLocked ? (
-                      <span
-                        className="text-[10px] font-extrabold px-2 py-0.5 rounded-md"
-                        style={{
-                          background: "rgba(216, 176, 122, 0.14)",
-                          color: accentGold,
-                        }}
-                      >
-                        اشتراك
-                      </span>
-                    ) : (
-                      <ChevronLeft className="w-4 h-4" />
-                    )}
-                  </span>
-                </>
-              );
-
-              const sharedClass = `group/ch w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl border transition-all duration-150 ${chapterHoverBg}`;
-
-              if (isLocked) {
-                return (
-                  <button
-                    key={lesson.id}
-                    type="button"
-                    onClick={handleOpenSubscribe}
-                    className={`${sharedClass} cursor-pointer`}
-                    style={{
-                      background: "rgba(255, 255, 255, 0.025)",
-                      borderColor: "rgba(255, 255, 255, 0.065)",
-                    }}
-                  >
-                    {rowInner}
-                  </button>
-                );
-              }
-
-              return (
-                <Link
-                  key={lesson.id}
-                  href={`/courses/${course.slug}/${lesson.id}`}
-                  onClick={onNavigate}
-                  className={sharedClass}
-                  style={{
-                    background: isLastVisited
-                      ? "rgba(216, 176, 122, 0.1)"
-                      : subtleSurface,
-                    borderColor: isLastVisited
-                      ? "rgba(216, 176, 122, 0.34)"
-                      : subtleBorder,
-                  }}
-                >
-                  {rowInner}
-                </Link>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {/* Bottom CTAs */}
-      <div
-        className="pt-3 border-t space-y-2"
-        style={{ borderColor: subtleBorder }}
-      >
+      {/* Immediate Above-the-Fold Primary CTAs (Zero Scrolling Required!) */}
+      <div className="space-y-2 pt-0.5">
         <div className="flex items-center gap-2">
           <Link
             href={primaryHref}
             onClick={onNavigate}
-            className="group/cta flex-1 min-h-[44px] px-4 py-2.5 rounded-xl text-[13px] font-extrabold inline-flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 active:scale-[0.98]"
+            className="group/cta flex-1 min-h-[42px] px-4 py-2 rounded-xl text-[13px] font-extrabold inline-flex items-center justify-center gap-2 transition-[transform,filter] duration-200 hover:-translate-y-0.5 hover:brightness-105 active:scale-[0.98]"
             style={{
               background: "linear-gradient(135deg, #d8b07a 0%, #b9894b 100%)",
               color: "#101115",
@@ -673,13 +467,16 @@ function CourseInspectorContent({
             <Link
               href={summaryHref}
               onClick={onNavigate}
-              className="min-h-[44px] px-3.5 py-2.5 rounded-xl border text-[12px] font-extrabold text-white/90 inline-flex items-center justify-center gap-1.5 transition-all duration-200 hover:bg-white/[0.1] active:scale-[0.98] shrink-0"
+              className="min-h-[42px] px-3.5 py-2 rounded-xl border text-[12px] font-extrabold text-white/90 inline-flex items-center justify-center gap-1.5 transition-colors duration-200 hover:bg-white/[0.1] active:scale-[0.98] shrink-0"
               style={{
                 background: subtleSurface,
                 borderColor: subtleBorder,
               }}
             >
-              <FileText className="w-3.5 h-3.5 shrink-0" style={{ color: accentGold }} />
+              <FileText
+                className="w-3.5 h-3.5 shrink-0"
+                style={{ color: accentGold }}
+              />
               <span>الملخص السريع</span>
             </Link>
           )}
@@ -689,7 +486,7 @@ function CourseInspectorContent({
           <button
             type="button"
             onClick={handleOpenSubscribe}
-            className="w-full min-h-[38px] px-3.5 py-2 rounded-xl border text-[12px] font-bold inline-flex items-center justify-center gap-2 transition-colors hover:bg-white/[0.08] cursor-pointer"
+            className="w-full min-h-[36px] px-3.5 py-1.5 rounded-xl border text-[11.5px] font-bold inline-flex items-center justify-center gap-2 transition-colors hover:bg-white/[0.08] cursor-pointer"
             style={{
               background: "rgba(216, 176, 122, 0.08)",
               borderColor: "rgba(216, 176, 122, 0.26)",
@@ -701,6 +498,219 @@ function CourseInspectorContent({
               اشترك لفتح كل الفصول ({course.price} ج.م · فودافون كاش / InstaPay)
             </span>
           </button>
+        )}
+      </div>
+
+      {/* Collapsible On-Demand Chapter List (Tucked Away by Default so Card Fits Above the Fold) */}
+      <div
+        className="pt-2.5 border-t"
+        style={{ borderColor: subtleBorder }}
+      >
+        {lessons.length === 0 ? (
+          <div
+            className="rounded-xl border border-dashed px-3.5 py-3 text-center space-y-1"
+            style={{
+              background: subtleSurface,
+              borderColor: subtleBorder,
+            }}
+          >
+            <div className="text-[12px] font-extrabold text-white">
+              جاري تجهيز فصول هذه المادة قريباً
+            </div>
+            <p className="text-[11px] text-white/60 leading-relaxed">
+              تقدر تقترح أولوية رفعها عشان نبدأ بيها في الدفعة الجاية.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={() => setChaptersOpen((prev) => !prev)}
+              aria-expanded={chaptersOpen}
+              className="w-full px-3 py-2 rounded-xl border flex items-center justify-between gap-2 text-right transition-colors hover:bg-white/[0.08] cursor-pointer"
+              style={{
+                background: subtleSurface,
+                borderColor: chaptersOpen
+                  ? "rgba(216, 176, 122, 0.34)"
+                  : subtleBorder,
+              }}
+            >
+              <span className="inline-flex items-center gap-2 min-w-0">
+                <BookOpen className="w-3.5 h-3.5 shrink-0" style={{ color: accentGold }} />
+                <span className="text-[12px] font-extrabold text-white/90 truncate">
+                  {chaptersOpen
+                    ? "إخفاء فصول المادة"
+                    : `استعراض فصول المادة (${totalLessons} ${getChaptersUnit(totalLessons)})`}
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-2 shrink-0">
+                <span className="font-mono-code text-[10.5px] font-bold text-white/55">
+                  {completedCount}/{totalLessons}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 text-white/70 transition-transform duration-200 ${
+                    chaptersOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </span>
+            </button>
+
+            <AnimatePresence initial={false}>
+              {chaptersOpen && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className="overflow-hidden"
+                >
+                  <div
+                    data-lenis-prevent
+                    className="space-y-1.5 max-h-[210px] overflow-y-auto pl-0.5 pt-1"
+                  >
+                    {lessons.map((lesson, idx) => {
+                      const num = String(idx + 1).padStart(2, "0");
+                      const isCompleted = completedLessons.includes(lesson.id);
+                      const isLastVisited = lastVisitedLessonId === lesson.id;
+                      const isLocked =
+                        course.is_paid && !isUnlocked && !lesson.is_free_preview;
+                      const showFreeTag =
+                        course.is_paid && !isUnlocked && lesson.is_free_preview;
+
+                      const rowInner = (
+                        <>
+                          <span
+                            className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 font-mono-code text-[10.5px] font-extrabold transition-colors"
+                            style={
+                              isCompleted
+                                ? {
+                                    background: "rgba(110, 196, 163, 0.2)",
+                                    color: accentMint,
+                                    border: "1px solid rgba(110, 196, 163, 0.35)",
+                                  }
+                                : isLocked
+                                  ? {
+                                      background: "rgba(255, 255, 255, 0.05)",
+                                      color: "rgba(255, 255, 255, 0.42)",
+                                      border: "1px solid rgba(255, 255, 255, 0.08)",
+                                    }
+                                  : isLastVisited
+                                    ? {
+                                        background: "rgba(216, 176, 122, 0.22)",
+                                        color: accentGold,
+                                        border: "1px solid rgba(216, 176, 122, 0.55)",
+                                      }
+                                    : {
+                                        background: "rgba(255, 255, 255, 0.07)",
+                                        color: "rgba(255, 255, 255, 0.8)",
+                                        border: "1px solid rgba(255, 255, 255, 0.1)",
+                                      }
+                            }
+                          >
+                            {isCompleted ? (
+                              <Check className="w-3 h-3 stroke-[2.6]" />
+                            ) : isLocked ? (
+                              <Lock className="w-2.5 h-2.5" />
+                            ) : (
+                              num
+                            )}
+                          </span>
+
+                          <div className="min-w-0 flex-1 text-right">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <span
+                                className={`text-[12px] font-bold truncate ${
+                                  isLocked ? "text-white/55" : "text-white/95"
+                                }`}
+                              >
+                                {lesson.title}
+                              </span>
+                              {showFreeTag && (
+                                <span
+                                  className="shrink-0 text-[9px] font-extrabold px-1.5 py-0.5 rounded-md"
+                                  style={{
+                                    background: "rgba(110, 196, 163, 0.18)",
+                                    color: accentMint,
+                                  }}
+                                >
+                                  مجاني
+                                </span>
+                              )}
+                              {isLastVisited && !isCompleted && (
+                                <span
+                                  className="shrink-0 text-[9px] font-extrabold px-1.5 py-0.5 rounded-md"
+                                  style={{
+                                    background: "rgba(216, 176, 122, 0.2)",
+                                    color: accentGold,
+                                  }}
+                                >
+                                  آخر فصل
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          <span className="shrink-0 text-white/45 group-hover/ch:text-white transition-transform duration-200 group-hover/ch:-translate-x-0.5">
+                            {isLocked ? (
+                              <span
+                                className="text-[10px] font-extrabold px-2 py-0.5 rounded-md"
+                                style={{
+                                  background: "rgba(216, 176, 122, 0.14)",
+                                  color: accentGold,
+                                }}
+                              >
+                                اشتراك
+                              </span>
+                            ) : (
+                              <ChevronLeft className="w-3.5 h-3.5" />
+                            )}
+                          </span>
+                        </>
+                      );
+
+                      const sharedClass = `group/ch w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl border transition-colors duration-150 ${chapterHoverBg}`;
+
+                      if (isLocked) {
+                        return (
+                          <button
+                            key={lesson.id}
+                            type="button"
+                            onClick={handleOpenSubscribe}
+                            className={`${sharedClass} cursor-pointer`}
+                            style={{
+                              background: "rgba(255, 255, 255, 0.025)",
+                              borderColor: "rgba(255, 255, 255, 0.065)",
+                            }}
+                          >
+                            {rowInner}
+                          </button>
+                        );
+                      }
+
+                      return (
+                        <Link
+                          key={lesson.id}
+                          href={`/courses/${course.slug}/${lesson.id}`}
+                          onClick={onNavigate}
+                          className={sharedClass}
+                          style={{
+                            background: isLastVisited
+                              ? "rgba(216, 176, 122, 0.1)"
+                              : subtleSurface,
+                            borderColor: isLastVisited
+                              ? "rgba(216, 176, 122, 0.34)"
+                              : subtleBorder,
+                          }}
+                        >
+                          {rowInner}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         )}
       </div>
     </div>
@@ -904,7 +914,6 @@ export function CoursesHubClient({
   const utilBorder = isDark
     ? "rgba(255, 245, 230, 0.1)"
     : "rgba(20, 39, 74, 0.14)";
-  const avatarRing = isDark ? "#d8b07a" : "#c85c2d";
 
   const filterPillStyle = (isActive: boolean, warm = false) => {
     if (isActive) {
@@ -970,29 +979,13 @@ export function CoursesHubClient({
         }}
       >
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-3">
-          {/* Right (RTL Start): Founder Avatar + Eng. Ahmed Amir | CS PORTAL */}
+          {/* Right (RTL Start): A² Dual-Theme Emblem + BrandName | CS · AI PORTAL */}
           <Link
             href="/"
             className="flex items-center gap-2.5 min-w-0 group"
             title="العودة للرئيسية"
           >
-            <div
-              className="relative w-8 h-8 md:w-[34px] md:h-[34px] rounded-full overflow-hidden shrink-0 transition-transform duration-200 group-hover:scale-105"
-              style={{
-                border: `1.5px solid ${avatarRing}`,
-                boxShadow: isDark
-                  ? "0 2px 10px rgba(0, 0, 0, 0.45)"
-                  : "0 2px 10px rgba(18, 28, 45, 0.14)",
-              }}
-            >
-              <Image
-                src="/images/founder.jpg"
-                alt="Eng. Ahmed Amir"
-                fill
-                sizes="34px"
-                className="object-cover object-[50%_15%]"
-              />
-            </div>
+            <BrandLogo size="sm" />
 
             <BrandName size="sm" />
 
@@ -1006,7 +999,7 @@ export function CoursesHubClient({
               className="hidden lg:inline-block font-mono-code text-[10px] font-bold tracking-[0.12em] uppercase whitespace-nowrap shrink-0"
               style={{ color: "var(--text-muted)" }}
             >
-              CS PORTAL
+              CS · AI PORTAL
             </span>
           </Link>
 
@@ -2125,11 +2118,11 @@ export function CoursesHubClient({
               </div>
             </div>
 
-            {/* LEFT (5 Cols, Desktop Sticky): Live Course & Chapter Inspector Focal Jewel */}
+            {/* LEFT (5 Cols, Desktop Sticky): Compact Live Course Inspector Focal Jewel */}
             <aside className="hidden lg:block lg:col-span-5 lg:sticky lg:top-20">
               {activeCourse && (
                 <div
-                  className="sapphire-rim rounded-[26px] border p-6 overflow-hidden transition-colors duration-300"
+                  className="sapphire-rim rounded-[24px] border p-5 overflow-hidden transition-colors duration-300"
                   style={
                     isDark
                       ? {

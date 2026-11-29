@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -33,6 +32,7 @@ import {
 import type { SessionUser } from "@/lib/auth/session";
 import { logoutCloudAccount } from "@/lib/stores/authStore";
 import { emitToast } from "@/lib/stores/events";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { BrandName } from "@/components/layout/BrandName";
 import { toggleTheme, useTheme } from "@/components/layout/themeStore";
 import { OverviewAnalyticsTab } from "@/components/admin/OverviewAnalyticsTab";
@@ -515,23 +515,15 @@ export function AdminDashboardClient({
         >
           <Link
             href="/courses"
-            className="flex items-center gap-2.5 min-w-0"
-            title="Eng. Ahmed Amir · CS Portal"
+            className="flex items-center gap-2.5 min-w-0 group"
+            title="منصة A² — لوحة التحكم"
           >
-            <div className="relative w-9 h-9 rounded-full overflow-hidden ring-[1.5px] ring-[var(--brand-primary)] shrink-0 shadow-sm">
-              <Image
-                src="/images/founder.jpg"
-                alt="Eng. Ahmed Amir"
-                fill
-                sizes="36px"
-                className="object-cover object-[50%_15%]"
-              />
-            </div>
+            <BrandLogo size="sm" />
             {!compact && (
               <div className="min-w-0">
                 <BrandName size="sm" />
                 <div
-                  className="font-en text-[10px] font-extrabold tracking-wider"
+                  className="font-en text-[10px] font-extrabold tracking-wider mt-0.5"
                   style={{ color: "var(--brand-primary)" }}
                 >
                   ADMIN COMMAND

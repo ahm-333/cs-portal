@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -18,6 +17,7 @@ import {
 } from "@/app/api/admin/_catalog";
 import { AdminBootstrapForm } from "@/components/admin/AdminBootstrapForm";
 import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { BrandName } from "@/components/layout/BrandName";
 import { Footer } from "@/components/layout/Footer";
 
@@ -40,16 +40,8 @@ function AdminGateShell({
     <div dir="rtl" className="min-h-screen flex flex-col w-full">
       <header className="topbar-shell sticky top-0 z-40">
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2.5 min-w-0">
-            <div className="relative w-9 h-9 rounded-full overflow-hidden ring-[1.5px] ring-[#c25e33] shrink-0 shadow-sm">
-              <Image
-                src="/images/founder.jpg"
-                alt="Eng. Ahmed Amir"
-                fill
-                sizes="36px"
-                className="object-cover object-[50%_15%]"
-              />
-            </div>
+          <Link href="/" className="flex items-center gap-2.5 min-w-0 group">
+            <BrandLogo size="sm" />
             <BrandName size="md" />
           </Link>
 

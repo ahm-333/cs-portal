@@ -237,10 +237,11 @@ export default function ChapterSummarySheet({
                 {summary.courseCode} · CH.{summary.chapterNum} REVISION DOSSIER
               </span>
               <span
-                className="font-signature text-[15px]"
+                dir="ltr"
+                className="font-en text-[14px] font-black tracking-tight"
                 style={{ color: "var(--accent-warm)" }}
               >
-                Eng. Ahmed Amir
+                A²
               </span>
             </div>
 

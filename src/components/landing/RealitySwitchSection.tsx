@@ -370,9 +370,9 @@ export function RealitySwitchSection() {
                 WITH PORTAL · CALM ORDER
               </span>
               <h3 className="text-[18px] sm:text-[22px] font-black text-white">
-                مع{" "}
+                مع منصة{" "}
                 <span className="font-en inline-block tracking-tight">
-                  Eng. Ahmed Amir
+                  A<sup className="text-[#eed2a4] text-[0.7em] ml-[1px]">2</sup>
                 </span>
               </h3>
             </div>

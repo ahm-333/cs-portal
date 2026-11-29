@@ -1310,7 +1310,7 @@ export function InteractiveDeskHero() {
           </button>
 
           <span dir="ltr" className="font-mono-code tracking-[0.08em]">
-            CS PORTAL · ZAGAZIG UNIVERSITY
+            A² PORTAL · ZAGAZIG UNIVERSITY
           </span>
         </div>
       </div>

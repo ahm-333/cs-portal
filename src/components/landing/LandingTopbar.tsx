@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowLeft, Moon, Sun } from "lucide-react";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { BrandName } from "@/components/layout/BrandName";
 import { BroadcastBanner } from "@/components/layout/BroadcastBanner";
 import { toggleTheme, useTheme } from "@/components/layout/themeStore";
 import { usePortalState } from "@/lib/stores/portalStore";
-import { SITE_CONFIG } from "@/lib/config";
 
 const NAV_LINKS = [
   { id: "interactive-showcase", href: "#interactive-showcase", label: "الأركان" },
@@ -99,7 +98,6 @@ export function LandingTopbar() {
   const textMain = isDark ? "#f6f4ef" : "#101b2e";
   const textSub = isDark ? "rgba(220, 215, 206, 0.82)" : "#314057";
   const textMuted = isDark ? "rgba(160, 155, 146, 0.8)" : "#56657d";
-  const avatarRingColor = isDark ? "#d8b07a" : "#c85c2d";
   const liveDotColor = isDark ? "#6ec4a3" : "#126b4e";
 
   const ctaBg = isDark
@@ -133,28 +131,12 @@ export function LandingTopbar() {
         />
 
         <div className="relative z-10 max-w-[1480px] mx-auto px-4 md:px-6 lg:px-8 xl:px-10 h-12 md:h-16 flex items-center justify-between gap-3">
-        {/* Right (RTL Start): Founder Avatar + BrandName + CS PORTAL */}
+        {/* Right (RTL Start): A² Dual-Theme Emblem + BrandName + CS · AI */}
         <a
           href="#top"
           className="flex items-center gap-2.5 min-w-0 group"
         >
-          <div
-            className="relative w-8 h-8 md:w-[34px] md:h-[34px] rounded-full overflow-hidden shrink-0 transition-transform duration-200 group-hover:scale-105"
-            style={{
-              border: `1.5px solid ${avatarRingColor}`,
-              boxShadow: isDark
-                ? "0 2px 10px rgba(0, 0, 0, 0.45)"
-                : "0 2px 10px rgba(18, 28, 45, 0.14)",
-            }}
-          >
-            <Image
-              src="/images/founder.jpg"
-              alt={SITE_CONFIG.name}
-              fill
-              sizes="34px"
-              className="object-cover object-[50%_15%]"
-            />
-          </div>
+          <BrandLogo size="sm" />
 
           <BrandName size="md" />
 
@@ -168,7 +150,7 @@ export function LandingTopbar() {
             className="hidden lg:inline-block font-mono-code text-[10px] font-bold tracking-[0.12em] uppercase whitespace-nowrap shrink-0"
             style={{ color: textMuted }}
           >
-            CS PORTAL
+            CS · AI PORTAL
           </span>
         </a>
 

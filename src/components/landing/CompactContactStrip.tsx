@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, MessageCircle, Send } from "lucide-react";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { BrandName } from "@/components/layout/BrandName";
 import { SITE_CONFIG, type SocialLinkItem } from "@/lib/config";
 import { emitToast } from "@/lib/stores/events";
@@ -155,15 +155,7 @@ export function CompactContactStrip() {
           {/* Copy Column */}
           <div className="max-w-[560px] flex flex-col gap-2.5 text-center lg:text-right mx-auto lg:mx-0">
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-              <div className="relative w-8 h-8 rounded-full overflow-hidden ring-[1.5px] ring-[#d8b07a] shrink-0 bg-[#132138] shadow-sm">
-                <Image
-                  src="/images/founder.jpg"
-                  alt="Eng. Ahmed Amir"
-                  fill
-                  sizes="32px"
-                  className="object-cover object-[50%_15%]"
-                />
-              </div>
+              <BrandLogo size="sm" forceDark />
               <BrandName inverted size="lg" />
               <span
                 dir="ltr"

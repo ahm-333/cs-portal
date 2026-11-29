@@ -385,7 +385,7 @@ export function StudentDetailModal({
   const waLink =
     baseWaLink && detail
       ? `${baseWaLink}?text=${encodeURIComponent(
-          `أهلاً يا ${detail.student.fullName}، معك م. أحمد عامر من بوابة CS Portal:`
+          `أهلاً يا ${detail.student.fullName}، معك م. أحمد أمير من منصة A² (A تربيع):`
         )}`
       : null;
 

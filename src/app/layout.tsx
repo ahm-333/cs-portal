@@ -49,13 +49,16 @@ function getSafeMetadataBase(): URL {
 export const metadata: Metadata = {
   metadataBase: getSafeMetadataBase(),
   title: {
-    default: "Eng. Ahmed Amir — مساحة مذاكرة هندسية منظمة",
-    template: "%s | Eng. Ahmed Amir — CS Portal",
+    default: "A² (A تربيع) — مساحة مذاكرة هندسية منظمة",
+    template: "%s | A² — A تربيع",
   },
   description:
-    "منصة مذاكرة منظمة لطلبة الحاسبات والذكاء الاصطناعي — فيديوهات مرتبة، ملخصات بالأكواد ومعادلات الرياضة، معامل تفاعلية، وكويزات تثبيت مع حفظ تلقائي للتقدم.",
+    "منصة A² (A تربيع) للمذاكرة المنظمة لطلبة الحاسبات والذكاء الاصطناعي — فيديوهات مرتبة، شرح مقروء بالأكواد والرسومات، ملخصات سريعة، وكويزات تثبيت مع حفظ تلقائي للتقدم.",
   keywords: [
-    "Eng. Ahmed Amir",
+    "A²",
+    "A تربيع",
+    "A2 Portal",
+    "منصة A تربيع",
     "بوابة حاسبات",
     "حاسبات ومعلومات",
     "ذكاء اصطناعي",
@@ -71,22 +74,22 @@ export const metadata: Metadata = {
     "Database Systems",
     "Computer Graphics",
   ],
-  authors: [{ name: "Eng. Ahmed Amir" }],
+  authors: [{ name: "A² — Ahmed Amir" }],
   openGraph: {
     type: "website",
     locale: "ar_EG",
     alternateLocale: ["en_US"],
     url: SITE_CONFIG.url,
-    siteName: "Eng. Ahmed Amir — CS Portal",
-    title: "Eng. Ahmed Amir — مساحة مذاكرة هندسية منظمة",
+    siteName: "A² — A تربيع",
+    title: "A² (A تربيع) — مساحة مذاكرة هندسية منظمة",
     description:
-      "منصة مذاكرة منظمة لطلبة الحاسبات والذكاء الاصطناعي — فيديوهات، ملخصات، معامل تفاعلية، وكويزات تثبيت في مكان واحد.",
+      "منصة A² (A تربيع) للمذاكرة المنظمة لطلبة الحاسبات والذكاء الاصطناعي — فيديوهات، شرح مقروء، ملخصات سريعة، وكويزات تثبيت في مكان واحد.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Eng. Ahmed Amir — مساحة مذاكرة هندسية منظمة",
+    title: "A² (A تربيع) — مساحة مذاكرة هندسية منظمة",
     description:
-      "منصة مذاكرة منظمة لطلبة الحاسبات والذكاء الاصطناعي — فيديوهات، ملخصات، معامل تفاعلية، وكويزات تثبيت في مكان واحد.",
+      "منصة A² (A تربيع) للمذاكرة المنظمة لطلبة الحاسبات والذكاء الاصطناعي — فيديوهات، شرح مقروء، ملخصات سريعة، وكويزات تثبيت في مكان واحد.",
   },
 };
 

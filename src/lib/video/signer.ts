@@ -283,7 +283,7 @@ export function buildWatermarkPayload(
         ? cleanEmail.split("@")[0]?.slice(0, 32) || "طالب بوابة حاسبات"
         : "طالب بوابة حاسبات";
 
-  let sublabel = "CS Portal · Protected";
+  let sublabel = "A² Portal · Protected";
   if (cleanEmail && cleanEmail.length > 0) {
     sublabel = cleanEmail.slice(0, 42);
   } else if (cleanId && cleanId.length > 0) {
