@@ -122,7 +122,7 @@ function formatFeedbackMessage(entry: FeedbackLogEntry): string {
     `العنوان: ${entry.title}`,
     `التفاصيل:`,
     entry.body,
-    "— مرسل من منصة A² (A تربيع)",
+    "— مرسل من منصة A²",
   ].join("\n");
 }
 

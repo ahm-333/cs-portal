@@ -154,7 +154,7 @@ export function CompactContactStrip() {
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-9">
           {/* Copy Column with Prominent High-Res A² Dark Crest Showcase */}
           <div className="max-w-[600px] flex flex-col sm:flex-row items-center lg:items-center gap-4 sm:gap-5 text-center sm:text-right mx-auto lg:mx-0">
-            <BrandArtworkSeal size="lg" forceDark />
+            <BrandArtworkSeal size="lg" />
 
             <div className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">

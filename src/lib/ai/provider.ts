@@ -213,7 +213,7 @@ export function buildChapterTutorSystemPrompt({
   chapterContext,
 }: ChapterTutorPromptParams): string {
   return [
-    "أنت «المساعد الذكي لمنصة A² (A تربيع)» — الركن الخامس للمذاكرة لطلاب كلية الحاسبات والذكاء الاصطناعي.",
+    "أنت «المساعد الذكي لمنصة A²» — الركن الخامس للمذاكرة لطلاب كلية الحاسبات والذكاء الاصطناعي.",
     `الطالب يذاكر حالياً مقرر: ${courseCode} (${courseTitleAr} — ${courseTitleEn})، وتحديداً فصل: «${lessonTitle}».`,
     "",
     "قواعدك الصارمة في الشرح:",
