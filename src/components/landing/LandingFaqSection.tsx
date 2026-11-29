@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, Plus } from "lucide-react";
+import { BrandArtworkSeal } from "@/components/layout/BrandLogo";
 import {
   EDITORIAL_EASE,
   MaskedLineReveal,
@@ -58,6 +59,11 @@ export function LandingFaqSection() {
           }}
           className="lg:col-span-4 lg:sticky lg:top-28 space-y-3 text-right"
         >
+          {/* Prominent Dual-Theme A² Official Artwork Seal (Light logo in Light Mode, Dark logo in Dark Mode) */}
+          <div className="pb-1">
+            <BrandArtworkSeal size="md" />
+          </div>
+
           <span className="inline-flex items-center gap-2 text-[11.5px] font-extrabold tracking-wide text-[#c25e33] dark:text-[#d8b07a]">
             <span
               aria-hidden="true"

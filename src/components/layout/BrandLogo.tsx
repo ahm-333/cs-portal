@@ -1,9 +1,73 @@
+import Image from "next/image";
+
 export interface BrandLogoProps {
   /** Pixel size preset for the A² architectural crest */
   size?: "sm" | "md" | "lg";
   /** Force dark obsidian/champagne palette (for always-dark jewel surfaces) */
   forceDark?: boolean;
   className?: string;
+}
+
+export interface BrandArtworkSealProps {
+  /** Large display preset so the full A² · AHMED AMIR artwork is crisp and clearly readable */
+  size?: "md" | "lg";
+  /** Force the obsidian/gold Dark artwork (for always-dark jewel banners) */
+  forceDark?: boolean;
+  className?: string;
+}
+
+const ARTWORK_SIZE_MAP = {
+  md: { box: "w-16 h-16 sm:w-[74px] sm:h-[74px]", px: "74px" },
+  lg: { box: "w-20 h-20 sm:w-24 sm:h-24", px: "96px" },
+} as const;
+
+/**
+ * Prominent high-resolution showcase of the official A² Dark & Light crest artworks
+ * (logo-dark.jpg / logo-light.jpg) sized generously so every detail shines clearly.
+ */
+export function BrandArtworkSeal({
+  size = "md",
+  forceDark = false,
+  className = "",
+}: BrandArtworkSealProps) {
+  const { box, px } = ARTWORK_SIZE_MAP[size];
+
+  return (
+    <span
+      className={`relative inline-flex ${box} rounded-2xl overflow-hidden shrink-0 select-none ${
+        forceDark
+          ? "ring-1 ring-[#e0b87a]/45 shadow-[0_14px_34px_rgba(0,0,0,0.48),0_0_24px_rgba(216,176,122,0.16)] bg-[#0b1019]"
+          : "ring-1 ring-[#17305a]/18 shadow-[0_12px_28px_-6px_rgba(18,38,72,0.18),0_4px_12px_-4px_rgba(200,92,45,0.14)] bg-[#f7f2e8] dark:ring-[#e0b87a]/40 dark:shadow-[0_14px_34px_rgba(0,0,0,0.5),0_0_22px_rgba(216,176,122,0.14)] dark:bg-[#0b1019]"
+      } ${className}`}
+    >
+      {forceDark ? (
+        <Image
+          src="/images/logo-dark.jpg"
+          alt="A² — Ahmed Amir"
+          fill
+          sizes={px}
+          className="object-cover"
+        />
+      ) : (
+        <>
+          <Image
+            src="/images/logo-light.jpg"
+            alt="A² — Ahmed Amir"
+            fill
+            sizes={px}
+            className="object-cover dark:hidden"
+          />
+          <Image
+            src="/images/logo-dark.jpg"
+            alt="A² — Ahmed Amir"
+            fill
+            sizes={px}
+            className="hidden object-cover dark:block"
+          />
+        </>
+      )}
+    </span>
+  );
 }
 
 const SIZE_MAP = {

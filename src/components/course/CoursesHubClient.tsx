@@ -35,7 +35,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
-import { BrandName } from "@/components/layout/BrandName";
+import { BrandName, FounderSignature } from "@/components/layout/BrandName";
 import { BroadcastBanner } from "@/components/layout/BroadcastBanner";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomDock } from "@/components/layout/MobileBottomDock";
@@ -979,7 +979,7 @@ export function CoursesHubClient({
         }}
       >
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-3">
-          {/* Right (RTL Start): A² Dual-Theme Emblem + BrandName | CS · AI PORTAL */}
+          {/* Right (RTL Start): A² Crest + A² Wordmark | Eng. Ahmed Amir signature */}
           <Link
             href="/"
             className="flex items-center gap-2.5 min-w-0 group"
@@ -990,17 +990,11 @@ export function CoursesHubClient({
             <BrandName size="sm" />
 
             <span
-              className="hidden lg:inline-block w-px h-3.5 shrink-0"
+              className="hidden lg:inline-block w-px h-4 shrink-0"
               style={{ background: "var(--atelier-border-mid)" }}
               aria-hidden="true"
             />
-            <span
-              dir="ltr"
-              className="hidden lg:inline-block font-mono-code text-[10px] font-bold tracking-[0.12em] uppercase whitespace-nowrap shrink-0"
-              style={{ color: "var(--text-muted)" }}
-            >
-              CS · AI PORTAL
-            </span>
+            <FounderSignature size="sm" className="hidden lg:inline-flex" />
           </Link>
 
           {/* Center (Desktop >= md): Clean Segmented Tabs ('الرئيسية' | 'المواد') */}

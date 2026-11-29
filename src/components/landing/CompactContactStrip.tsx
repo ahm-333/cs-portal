@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, MessageCircle, Send } from "lucide-react";
-import { BrandLogo } from "@/components/layout/BrandLogo";
-import { BrandName } from "@/components/layout/BrandName";
+import { BrandArtworkSeal } from "@/components/layout/BrandLogo";
+import { BrandName, FounderSignature } from "@/components/layout/BrandName";
 import { SITE_CONFIG, type SocialLinkItem } from "@/lib/config";
 import { emitToast } from "@/lib/stores/events";
 import {
@@ -152,29 +152,37 @@ export function CompactContactStrip() {
         </svg>
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-9">
-          {/* Copy Column */}
-          <div className="max-w-[560px] flex flex-col gap-2.5 text-center lg:text-right mx-auto lg:mx-0">
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-              <BrandLogo size="sm" forceDark />
-              <BrandName inverted size="lg" />
-              <span
-                dir="ltr"
-                className="font-mono-code text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/15 bg-white/[0.07] text-[#e2e8f0]/85"
-              >
-                AI · ZU
-              </span>
+          {/* Copy Column with Prominent High-Res A² Dark Crest Showcase */}
+          <div className="max-w-[600px] flex flex-col sm:flex-row items-center lg:items-center gap-4 sm:gap-5 text-center sm:text-right mx-auto lg:mx-0">
+            <BrandArtworkSeal size="lg" forceDark />
+
+            <div className="flex flex-col gap-2">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                <BrandName inverted size="md" />
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-px h-4 bg-white/25"
+                />
+                <FounderSignature inverted size="md" />
+                <span
+                  dir="ltr"
+                  className="font-mono-code text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/15 bg-white/[0.07] text-[#e2e8f0]/85"
+                >
+                  AI · ZU
+                </span>
+              </div>
+
+              <h2 className="text-[20px] sm:text-[26px] font-black tracking-tight leading-[1.3] text-white">
+                <MaskedLineReveal>
+                  مساحة مذاكرة منظّمة.. تبدأ بخطوة واحدة
+                </MaskedLineReveal>
+              </h2>
+
+              <p className="text-[12.5px] sm:text-[13.5px] leading-[1.7] text-[#e2e8f0]/85 dark:text-[#dcd7ce]/80">
+                تصفّح مكتبة المواد الآن، أو انضم لقنوات المراجعة والتنبيهات قبل
+                الامتحانات.
+              </p>
             </div>
-
-            <h2 className="text-[20px] sm:text-[28px] font-black tracking-tight leading-[1.3] text-white">
-              <MaskedLineReveal>
-                مساحة مذاكرة منظّمة.. تبدأ بخطوة واحدة
-              </MaskedLineReveal>
-            </h2>
-
-            <p className="text-[12.5px] sm:text-[13.5px] leading-[1.7] text-[#e2e8f0]/85 dark:text-[#dcd7ce]/80">
-              تصفّح مكتبة المقررات الآن، أو انضم لقنوات المراجعة والتنبيهات قبل
-              الامتحانات.
-            </p>
           </div>
 
           {/* Actions Column */}

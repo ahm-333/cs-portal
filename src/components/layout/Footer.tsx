@@ -24,8 +24,8 @@ export function Footer({ variant = "default", className = "" }: FooterProps) {
           style={{ color: "var(--text-muted)" }}
         >
           <span>
-            منصة A² (A تربيع) · مساحة مذاكرة منظّمة لطلبة الحاسبات والذكاء
-            الاصطناعي
+            منصة A² · Eng. Ahmed Amir · مساحة مذاكرة منظّمة لطلبة الحاسبات
+            والذكاء الاصطناعي
           </span>
           <BrandName size="sm" compact />
         </div>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowLeft, Moon, Sun } from "lucide-react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
-import { BrandName } from "@/components/layout/BrandName";
+import { BrandName, FounderSignature } from "@/components/layout/BrandName";
 import { BroadcastBanner } from "@/components/layout/BroadcastBanner";
 import { toggleTheme, useTheme } from "@/components/layout/themeStore";
 import { usePortalState } from "@/lib/stores/portalStore";
@@ -97,7 +97,6 @@ export function LandingTopbar() {
 
   const textMain = isDark ? "#f6f4ef" : "#101b2e";
   const textSub = isDark ? "rgba(220, 215, 206, 0.82)" : "#314057";
-  const textMuted = isDark ? "rgba(160, 155, 146, 0.8)" : "#56657d";
   const liveDotColor = isDark ? "#6ec4a3" : "#126b4e";
 
   const ctaBg = isDark
@@ -131,7 +130,7 @@ export function LandingTopbar() {
         />
 
         <div className="relative z-10 max-w-[1480px] mx-auto px-4 md:px-6 lg:px-8 xl:px-10 h-12 md:h-16 flex items-center justify-between gap-3">
-        {/* Right (RTL Start): A² Dual-Theme Emblem + BrandName + CS · AI */}
+        {/* Right (RTL Start): A² Crest + A² Wordmark | Eng. Ahmed Amir signature */}
         <a
           href="#top"
           className="flex items-center gap-2.5 min-w-0 group"
@@ -141,17 +140,11 @@ export function LandingTopbar() {
           <BrandName size="md" />
 
           <span
-            className="hidden lg:inline-block w-px h-3.5 shrink-0"
+            className="hidden lg:inline-block w-px h-4 shrink-0"
             style={{ background: borderMid }}
             aria-hidden="true"
           />
-          <span
-            dir="ltr"
-            className="hidden lg:inline-block font-mono-code text-[10px] font-bold tracking-[0.12em] uppercase whitespace-nowrap shrink-0"
-            style={{ color: textMuted }}
-          >
-            CS · AI PORTAL
-          </span>
+          <FounderSignature size="sm" className="hidden lg:inline-flex" />
         </a>
 
         {/* Center (Desktop Only): Quiet Architectural Navigation with Motion layoutId */}

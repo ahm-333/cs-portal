@@ -32,8 +32,8 @@ import {
   UserPlus,
   XCircle,
 } from "lucide-react";
-import { BrandLogo } from "@/components/layout/BrandLogo";
-import { BrandName } from "@/components/layout/BrandName";
+import { BrandArtworkSeal, BrandLogo } from "@/components/layout/BrandLogo";
+import { BrandName, FounderSignature } from "@/components/layout/BrandName";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomDock } from "@/components/layout/MobileBottomDock";
 import { toggleTheme, useTheme } from "@/components/layout/themeStore";
@@ -912,24 +912,18 @@ export default function LoginPage() {
         }}
       >
         <div className="max-w-[1360px] mx-auto px-4 md:px-6 lg:px-10 h-15 md:h-16 flex items-center justify-between gap-3">
-          {/* Right (RTL Start): A² Dual-Theme Emblem + BrandName + CS · AI PORTAL */}
+          {/* Right (RTL Start): A² Crest + A² Wordmark | Eng. Ahmed Amir signature */}
           <Link href="/" className="flex items-center gap-2.5 min-w-0 group">
             <BrandLogo size="sm" />
 
             <BrandName size="md" />
 
             <span
-              className="hidden sm:inline-block w-px h-3.5 shrink-0"
+              className="hidden sm:inline-block w-px h-4 shrink-0"
               style={{ background: "var(--border-strong)" }}
               aria-hidden="true"
             />
-            <span
-              dir="ltr"
-              className="hidden sm:inline-block font-mono-code text-[10px] font-bold tracking-[0.12em] uppercase whitespace-nowrap shrink-0"
-              style={{ color: "var(--text-muted)" }}
-            >
-              CS · AI PORTAL
-            </span>
+            <FounderSignature size="sm" className="hidden sm:inline-flex" />
           </Link>
 
           {/* Left (RTL End): العودة للمواد + Theme Toggle */}
@@ -1754,20 +1748,8 @@ export default function LoginPage() {
                 ) : (
                   /* Standard Register / Login Form */
                   <>
-                    <div className="flex items-center gap-3">
-                      <div
-                        className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
-                        style={{
-                          background: "var(--brand-soft)",
-                          color: "var(--brand-soft-text)",
-                        }}
-                      >
-                        {authTab === "register" ? (
-                          <UserPlus className="w-5 h-5" />
-                        ) : (
-                          <LogIn className="w-5 h-5" />
-                        )}
-                      </div>
+                    <div className="flex items-center gap-3.5">
+                      <BrandArtworkSeal size="md" />
                       <div className="min-w-0">
                         <h1
                           className="text-xl font-black tracking-tight"
@@ -1778,7 +1760,7 @@ export default function LoginPage() {
                             : "تسجيل الدخول"}
                         </h1>
                         <p
-                          className="text-[12.5px] leading-snug"
+                          className="text-[12.5px] leading-snug mt-0.5"
                           style={{ color: "var(--text-muted)" }}
                         >
                           {authTab === "register"

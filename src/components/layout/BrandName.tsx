@@ -4,14 +4,13 @@ export interface BrandNameProps {
   className?: string;
   inverted?: boolean;
   size?: "sm" | "md" | "lg";
-  /** Compact single-line mode (used inside inline footer prose or admin sidebar) */
+  /** Kept for backward compatibility; BrandName now always renders the clean A² serif wordmark */
   compact?: boolean;
 }
 
 /**
- * Bespoke vector-drawn A² editorial serif wordmark paired with a refined
- * Arabic sub-caption ("منصة A تربيع"). Renders identically on every OS & DPI
- * with zero webfont download or FOUT.
+ * Bespoke vector-drawn A² editorial serif wordmark.
+ * Renders identically on every OS & DPI with zero webfont download or FOUT.
  */
 function A2WordmarkSvg({
   heightClass,
@@ -54,49 +53,65 @@ export function BrandName({
   className = "",
   inverted = false,
   size = "md",
-  compact = false,
 }: BrandNameProps) {
   const svgHeightClass =
     size === "sm"
-      ? "h-[17px] sm:h-[19px]"
+      ? "h-[19px] sm:h-[21px]"
       : size === "lg"
-        ? "h-[24px] sm:h-[27px]"
-        : "h-[19px] sm:h-[21px]";
-
-  const subSizeClass =
-    size === "sm"
-      ? "text-[9px]"
-      : size === "lg"
-        ? "text-[10.5px]"
-        : "text-[9.5px]";
-
-  const subColor = inverted
-    ? "rgba(238, 210, 164, 0.82)"
-    : "var(--text-muted)";
-
-  if (compact) {
-    return (
-      <span
-        dir="ltr"
-        className={`select-none whitespace-nowrap shrink-0 inline-flex items-center leading-none ${className}`}
-      >
-        <A2WordmarkSvg heightClass={svgHeightClass} inverted={inverted} />
-      </span>
-    );
-  }
+        ? "h-[26px] sm:h-[30px]"
+        : "h-[21px] sm:h-[23px]";
 
   return (
     <span
-      className={`select-none whitespace-nowrap shrink-0 inline-flex flex-col items-center justify-center leading-none ${className}`}
+      dir="ltr"
+      className={`select-none whitespace-nowrap shrink-0 inline-flex items-center leading-none ${className}`}
     >
-      <span dir="ltr" className="inline-flex items-center leading-none">
-        <A2WordmarkSvg heightClass={svgHeightClass} inverted={inverted} />
+      <A2WordmarkSvg heightClass={svgHeightClass} inverted={inverted} />
+    </span>
+  );
+}
+
+export interface FounderSignatureProps {
+  className?: string;
+  inverted?: boolean;
+  size?: "sm" | "md" | "lg";
+}
+
+/**
+ * Original cursive signature wordmark ("Eng. Ahmed Amir") in Dancing Script.
+ */
+export function FounderSignature({
+  className = "",
+  inverted = false,
+  size = "sm",
+}: FounderSignatureProps) {
+  const sizeClass =
+    size === "sm"
+      ? "text-[16px] sm:text-[17.5px]"
+      : size === "lg"
+        ? "text-[22px] sm:text-[25px]"
+        : "text-[18px] sm:text-[20px]";
+
+  return (
+    <span
+      dir="ltr"
+      className={`font-signature font-bold select-none whitespace-nowrap shrink-0 inline-flex items-baseline gap-1.5 leading-none ${sizeClass} ${className}`}
+    >
+      <span
+        className="whitespace-nowrap"
+        style={{
+          color: inverted ? "#f0b98e" : "var(--accent-warm)",
+        }}
+      >
+        Eng.
       </span>
       <span
-        className={`font-bold tracking-normal leading-none mt-[3px] ${subSizeClass}`}
-        style={{ color: subColor }}
+        className="whitespace-nowrap"
+        style={{
+          color: inverted ? "#ffffff" : "var(--text-primary)",
+        }}
       >
-        منصة A تربيع
+        Ahmed Amir
       </span>
     </span>
   );
