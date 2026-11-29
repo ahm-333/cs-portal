@@ -4,66 +4,99 @@ export interface BrandNameProps {
   className?: string;
   inverted?: boolean;
   size?: "sm" | "md" | "lg";
+  /** Compact single-line mode (used inside inline footer prose or admin sidebar) */
+  compact?: boolean;
+}
+
+/**
+ * Bespoke vector-drawn A² editorial serif wordmark paired with a refined
+ * Arabic sub-caption ("منصة A تربيع"). Renders identically on every OS & DPI
+ * with zero webfont download or FOUT.
+ */
+function A2WordmarkSvg({
+  heightClass,
+  inverted,
+}: {
+  heightClass: string;
+  inverted: boolean;
+}) {
+  const letterFill = inverted
+    ? "fill-[#ffffff]"
+    : "fill-[#14294d] dark:fill-[#f6f1e6]";
+  const expFill = inverted
+    ? "fill-[#eed2a4]"
+    : "fill-[#c85c2d] dark:fill-[#e0b87a]";
+
+  return (
+    <svg
+      viewBox="0 0 58 34"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`${heightClass} w-auto shrink-0 overflow-visible`}
+      aria-label="A²"
+    >
+      {/* Sculpted high-contrast editorial serif "A" */}
+      <path
+        d="M 15.2 4.2 L 19.1 4.2 L 31.3 30.8 L 34.4 31.3 L 34.4 33 L 22.1 33 L 22.1 31.3 L 25.3 30.8 L 22.2 23.6 L 10.7 23.6 L 7.6 30.8 L 10.9 31.3 L 10.9 33 L 1.8 33 L 1.8 31.3 L 4.8 30.8 L 15.2 4.2 Z M 15.9 10.2 L 11.7 20.9 L 21.1 20.9 L 15.9 10.2 Z"
+        className={letterFill}
+      />
+
+      {/* Sculpted calligraphic serif superscript "2" */}
+      <path
+        d="M 35.4 6.2 C 37.3 3.4 40.9 2 44.8 2.4 C 49.4 2.9 52.3 5.7 51.9 9.5 C 51.6 13.1 48.7 15.3 43.3 17.6 L 39.8 19.1 L 49.6 19.1 L 50.6 16.5 L 52.7 16.5 L 51.9 22.6 L 34.1 22.6 L 34.1 20.3 C 37.5 17.2 41.4 14.9 43.8 13 C 45.8 11.4 46.7 9.9 46.7 8.3 C 46.7 6.1 45 4.8 42.5 4.8 C 40.4 4.8 38.6 5.9 37.6 7.5 L 35.4 6.2 Z"
+        className={expFill}
+      />
+    </svg>
+  );
 }
 
 export function BrandName({
   className = "",
   inverted = false,
   size = "md",
+  compact = false,
 }: BrandNameProps) {
-  const mainSizeClass =
+  const svgHeightClass =
     size === "sm"
-      ? "text-[18px] sm:text-[20px]"
+      ? "h-[17px] sm:h-[19px]"
       : size === "lg"
-        ? "text-[24px] sm:text-[28px]"
-        : "text-[20px] sm:text-[22px]";
+        ? "h-[24px] sm:h-[27px]"
+        : "h-[19px] sm:h-[21px]";
 
-  const supSizeClass =
+  const subSizeClass =
     size === "sm"
-      ? "text-[11px] sm:text-[12px] -top-[0.42em]"
+      ? "text-[9px]"
       : size === "lg"
-        ? "text-[14px] sm:text-[16px] -top-[0.45em]"
-        : "text-[12px] sm:text-[13px] -top-[0.44em]";
+        ? "text-[10.5px]"
+        : "text-[9.5px]";
 
-  const arSizeClass =
-    size === "sm"
-      ? "text-[11px]"
-      : size === "lg"
-        ? "text-[13px]"
-        : "text-[11.5px]";
+  const subColor = inverted
+    ? "rgba(238, 210, 164, 0.82)"
+    : "var(--text-muted)";
+
+  if (compact) {
+    return (
+      <span
+        dir="ltr"
+        className={`select-none whitespace-nowrap shrink-0 inline-flex items-center leading-none ${className}`}
+      >
+        <A2WordmarkSvg heightClass={svgHeightClass} inverted={inverted} />
+      </span>
+    );
+  }
 
   return (
     <span
-      className={`select-none whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 leading-none ${className}`}
+      className={`select-none whitespace-nowrap shrink-0 inline-flex flex-col items-center justify-center leading-none ${className}`}
     >
-      <span
-        dir="ltr"
-        className={`font-en font-black tracking-[-0.04em] inline-flex items-baseline leading-none ${mainSizeClass}`}
-      >
-        <span
-          style={{
-            color: inverted ? "#ffffff" : "var(--text-primary)",
-          }}
-        >
-          A
-        </span>
-        <sup
-          className={`relative font-black ml-[1px] leading-none ${supSizeClass}`}
-          style={{
-            color: inverted ? "#eed2a4" : "var(--accent-warm)",
-          }}
-        >
-          2
-        </sup>
+      <span dir="ltr" className="inline-flex items-center leading-none">
+        <A2WordmarkSvg heightClass={svgHeightClass} inverted={inverted} />
       </span>
-
       <span
-        className={`font-extrabold tracking-tight leading-none ${arSizeClass}`}
-        style={{
-          color: inverted ? "rgba(246, 244, 239, 0.78)" : "var(--text-secondary)",
-        }}
+        className={`font-bold tracking-normal leading-none mt-[3px] ${subSizeClass}`}
+        style={{ color: subColor }}
       >
-        تربيع
+        منصة A تربيع
       </span>
     </span>
   );

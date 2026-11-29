@@ -397,6 +397,12 @@ html.dark,
     letter-spacing: 0.01em;
     line-height: 1.1;
   }
+
+  .font-display {
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
 }
 
 .ltr-block {

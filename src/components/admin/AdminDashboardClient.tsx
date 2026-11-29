@@ -521,7 +521,7 @@ export function AdminDashboardClient({
             <BrandLogo size="sm" />
             {!compact && (
               <div className="min-w-0">
-                <BrandName size="sm" />
+                <BrandName size="sm" compact />
                 <div
                   className="font-en text-[10px] font-extrabold tracking-wider mt-0.5"
                   style={{ color: "var(--brand-primary)" }}
