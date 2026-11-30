@@ -35,7 +35,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
-import { BrandName, FounderSignature } from "@/components/layout/BrandName";
+import { FounderSignature } from "@/components/layout/BrandName";
 import { BroadcastBanner } from "@/components/layout/BroadcastBanner";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomDock } from "@/components/layout/MobileBottomDock";
@@ -979,15 +979,14 @@ export function CoursesHubClient({
         }}
       >
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-3">
-          {/* Right (RTL Start): A² Crest + A² Wordmark | Eng. Ahmed Amir signature */}
+          {/* Right (RTL Start): A² Crest | Eng. Ahmed Amir signature */}
           <Link
             href="/"
             className="flex items-center gap-2.5 min-w-0 group"
             title="العودة للرئيسية"
+            aria-label="منصة A² — العودة للرئيسية"
           >
             <BrandLogo size="sm" />
-
-            <BrandName size="sm" />
 
             <span
               className="hidden lg:inline-block w-px h-4 shrink-0"

@@ -12,7 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
-import { BrandName } from "@/components/layout/BrandName";
+import { FounderSignature } from "@/components/layout/BrandName";
 import { Footer } from "@/components/layout/Footer";
 import CourseWorkspaceClient from "@/components/lesson/CourseWorkspaceClient";
 import { getServerSession } from "@/lib/auth/session";
@@ -147,9 +147,15 @@ export default async function CourseDetailPage({ params }: CoursePageProps) {
               href="/courses"
               className="flex items-center gap-2.5 min-w-0 group"
               title="العودة لمكتبة المقررات"
+              aria-label="منصة A² — العودة لمكتبة المقررات"
             >
               <BrandLogo size="sm" />
-              <BrandName size="md" className="truncate" />
+              <span
+                className="hidden sm:inline-block w-px h-4 shrink-0"
+                style={{ background: "var(--border-strong)" }}
+                aria-hidden="true"
+              />
+              <FounderSignature size="sm" className="hidden sm:inline-flex" />
             </Link>
 
             <Link

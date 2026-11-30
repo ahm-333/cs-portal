@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowLeft, Moon, Sun } from "lucide-react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
-import { BrandName, FounderSignature } from "@/components/layout/BrandName";
+import { FounderSignature } from "@/components/layout/BrandName";
 import { BroadcastBanner } from "@/components/layout/BroadcastBanner";
 import { toggleTheme, useTheme } from "@/components/layout/themeStore";
 import { usePortalState } from "@/lib/stores/portalStore";
@@ -130,14 +130,13 @@ export function LandingTopbar() {
         />
 
         <div className="relative z-10 max-w-[1480px] mx-auto px-4 md:px-6 lg:px-8 xl:px-10 h-12 md:h-16 flex items-center justify-between gap-3">
-        {/* Right (RTL Start): A² Crest + A² Wordmark | Eng. Ahmed Amir signature */}
+        {/* Right (RTL Start): A² Crest | Eng. Ahmed Amir signature */}
         <a
           href="#top"
           className="flex items-center gap-2.5 min-w-0 group"
+          aria-label="منصة A² — Eng. Ahmed Amir"
         >
           <BrandLogo size="sm" />
-
-          <BrandName size="md" />
 
           <span
             className="hidden lg:inline-block w-px h-4 shrink-0"

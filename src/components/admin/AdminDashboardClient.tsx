@@ -33,7 +33,7 @@ import type { SessionUser } from "@/lib/auth/session";
 import { logoutCloudAccount } from "@/lib/stores/authStore";
 import { emitToast } from "@/lib/stores/events";
 import { BrandLogo } from "@/components/layout/BrandLogo";
-import { BrandName } from "@/components/layout/BrandName";
+import { FounderSignature } from "@/components/layout/BrandName";
 import { toggleTheme, useTheme } from "@/components/layout/themeStore";
 import { OverviewAnalyticsTab } from "@/components/admin/OverviewAnalyticsTab";
 import { SubscriptionsTab } from "@/components/admin/SubscriptionsTab";
@@ -521,7 +521,7 @@ export function AdminDashboardClient({
             <BrandLogo size="sm" />
             {!compact && (
               <div className="min-w-0">
-                <BrandName size="sm" compact />
+                <FounderSignature size="sm" />
                 <div
                   className="font-en text-[10px] font-extrabold tracking-wider mt-0.5"
                   style={{ color: "var(--brand-primary)" }}

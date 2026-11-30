@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { BrandName } from "@/components/layout/BrandName";
+import { BrandLogo } from "@/components/layout/BrandLogo";
+import { FounderSignature } from "@/components/layout/BrandName";
 
 export interface FooterProps {
   variant?: "default" | "compact";
@@ -27,7 +28,7 @@ export function Footer({ variant = "default", className = "" }: FooterProps) {
             منصة A² · Eng. Ahmed Amir · مساحة مذاكرة منظّمة لطلبة الحاسبات
             والذكاء الاصطناعي
           </span>
-          <BrandName size="sm" compact />
+          <BrandLogo size="sm" />
         </div>
       </footer>
     );
@@ -42,7 +43,8 @@ export function Footer({ variant = "default", className = "" }: FooterProps) {
         style={{ color: "var(--text-muted)" }}
       >
         <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1">
-          <BrandName size="sm" compact />
+          <BrandLogo size="sm" />
+          <FounderSignature size="sm" />
           <span aria-hidden="true" className="hidden sm:inline opacity-40">
             ·
           </span>

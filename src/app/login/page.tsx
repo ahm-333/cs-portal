@@ -33,7 +33,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { BrandArtworkSeal, BrandLogo } from "@/components/layout/BrandLogo";
-import { BrandName, FounderSignature } from "@/components/layout/BrandName";
+import { FounderSignature } from "@/components/layout/BrandName";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomDock } from "@/components/layout/MobileBottomDock";
 import { toggleTheme, useTheme } from "@/components/layout/themeStore";
@@ -912,11 +912,13 @@ export default function LoginPage() {
         }}
       >
         <div className="max-w-[1360px] mx-auto px-4 md:px-6 lg:px-10 h-15 md:h-16 flex items-center justify-between gap-3">
-          {/* Right (RTL Start): A² Crest + A² Wordmark | Eng. Ahmed Amir signature */}
-          <Link href="/" className="flex items-center gap-2.5 min-w-0 group">
+          {/* Right (RTL Start): A² Crest | Eng. Ahmed Amir signature */}
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 min-w-0 group"
+            aria-label="منصة A² — Eng. Ahmed Amir"
+          >
             <BrandLogo size="sm" />
-
-            <BrandName size="md" />
 
             <span
               className="hidden sm:inline-block w-px h-4 shrink-0"

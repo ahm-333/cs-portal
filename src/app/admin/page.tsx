@@ -18,7 +18,7 @@ import {
 import { AdminBootstrapForm } from "@/components/admin/AdminBootstrapForm";
 import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
 import { BrandLogo } from "@/components/layout/BrandLogo";
-import { BrandName } from "@/components/layout/BrandName";
+import { FounderSignature } from "@/components/layout/BrandName";
 import { Footer } from "@/components/layout/Footer";
 
 export const dynamic = "force-dynamic";
@@ -40,9 +40,18 @@ function AdminGateShell({
     <div dir="rtl" className="min-h-screen flex flex-col w-full">
       <header className="topbar-shell sticky top-0 z-40">
         <div className="max-w-[1100px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2.5 min-w-0 group">
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 min-w-0 group"
+            aria-label="منصة A² — Eng. Ahmed Amir"
+          >
             <BrandLogo size="sm" />
-            <BrandName size="md" />
+            <span
+              className="hidden sm:inline-block w-px h-4 shrink-0"
+              style={{ background: "var(--border-strong)" }}
+              aria-hidden="true"
+            />
+            <FounderSignature size="sm" className="hidden sm:inline-flex" />
           </Link>
 
           <Link

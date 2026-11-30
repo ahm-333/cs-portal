@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, MessageCircle, Send } from "lucide-react";
 import { BrandArtworkSeal } from "@/components/layout/BrandLogo";
-import { BrandName, FounderSignature } from "@/components/layout/BrandName";
+import { FounderSignature } from "@/components/layout/BrandName";
 import { SITE_CONFIG, type SocialLinkItem } from "@/lib/config";
 import { emitToast } from "@/lib/stores/events";
 import {
@@ -158,11 +158,6 @@ export function CompactContactStrip() {
 
             <div className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-                <BrandName inverted size="md" />
-                <span
-                  aria-hidden="true"
-                  className="inline-block w-px h-4 bg-white/25"
-                />
                 <FounderSignature inverted size="md" />
                 <span
                   dir="ltr"
