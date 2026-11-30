@@ -8,7 +8,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
-  BookOpen,
   CheckCircle2,
   Clock,
   CreditCard,
@@ -25,7 +24,6 @@ import {
   Phone,
   Save,
   Shield,
-  ShieldCheck,
   Smartphone,
   Sun,
   User,
@@ -65,12 +63,11 @@ const YEAR_OPTIONS = [
 const DEPT_OPTIONS: ReadonlyArray<{
   id: PortalDepartment;
   nameEn: string;
-  accent: string;
 }> = [
-  { id: "CS", nameEn: "Computer Science", accent: "#d8b07a" },
-  { id: "AI", nameEn: "Artificial Intelligence", accent: "#c25e33" },
-  { id: "IS", nameEn: "Information Systems", accent: "#6ec4a3" },
-  { id: "IT", nameEn: "Information Tech", accent: "#9fb5e8" },
+  { id: "CS", nameEn: "Computer Science" },
+  { id: "AI", nameEn: "Artificial Intelligence" },
+  { id: "IS", nameEn: "Information Systems" },
+  { id: "IT", nameEn: "Information Tech" },
 ];
 
 type AuthTab = "register" | "login";
@@ -87,41 +84,6 @@ interface StudentSubscriptionRequest {
   adminNote: string | null;
   createdAt: string;
   reviewedAt?: string | null;
-}
-
-function getMatchedCoursesPreview(year: number): {
-  badge: string;
-  items: string[];
-} {
-  if (year === 2) {
-    return {
-      badge: "مقرران مخصصان لفرقتك هذا الترم",
-      items: ["CS-213 · Data Structures", "IS-211 · Database Systems"],
-    };
-  }
-  if (year === 3) {
-    return {
-      badge: "مقرران أساسيان لفرقتك هذا الترم",
-      items: ["CS-311 · Operating Systems", "CS-321 · Computer Graphics"],
-    };
-  }
-  return {
-    badge: "4 مقررات جاهزة ومخططة لهذا الترم",
-    items: [
-      "CS-213 · Data Structures",
-      "IS-211 · Database Systems",
-      "CS-311 · Operating Systems",
-      "CS-321 · Computer Graphics",
-    ],
-  };
-}
-
-function getInitials(rawName: string): string {
-  const clean = rawName.trim();
-  if (!clean) return "CS";
-  const parts = clean.split(/\s+/).filter(Boolean);
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0] ?? ""}${parts[1][0] ?? ""}`.toUpperCase();
 }
 
 function getSafeNextPath(): string {
@@ -244,234 +206,6 @@ function readInitialAuthTab(): AuthTab {
   return "register";
 }
 
-interface StudentAcademicPassProps {
-  isDark: boolean;
-  displayName: string;
-  year: number;
-  dept: PortalDepartment;
-  deptNameEn: string;
-  deptAccent: string;
-  passSerial: string;
-  displayPhone: string;
-  email?: string;
-  isAdmin?: boolean;
-  matchedCourses: { badge: string; items: string[] };
-}
-
-function StudentAcademicPass({
-  isDark,
-  displayName,
-  year,
-  dept,
-  deptNameEn,
-  deptAccent,
-  passSerial,
-  displayPhone,
-  email,
-  isAdmin = false,
-  matchedCourses,
-}: StudentAcademicPassProps) {
-  return (
-    <div className="space-y-3.5">
-      {/* Luxury Digital Student Academic Pass (No TiltedCard) */}
-      <div
-        className="relative rounded-[28px] p-5 sm:p-6 text-white overflow-hidden border transition-all duration-300"
-        style={{
-          background: isDark
-            ? "linear-gradient(138deg, #1b1e29 0%, #0f1118 54%, #151822 100%)"
-            : "linear-gradient(138deg, #1b3158 0%, #101f3a 56%, #0b1629 100%)",
-          borderColor: isDark
-            ? "rgba(216, 176, 122, 0.30)"
-            : "rgba(231, 198, 148, 0.36)",
-          boxShadow: isDark
-            ? "0 24px 56px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(245, 224, 188, 0.28)"
-            : "0 24px 56px rgba(16, 30, 56, 0.28), inset 0 1px 0 rgba(255, 240, 210, 0.32)",
-        }}
-      >
-        {/* Top champagne / gold foil specular rim */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 inset-x-10 h-px"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 0%, rgba(244, 217, 172, 0.85) 50%, transparent 100%)",
-          }}
-        />
-
-        {/* Subtle brushed foil sheen */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-45"
-          style={{
-            background:
-              "radial-gradient(circle at 12% 16%, rgba(216, 176, 122, 0.20) 0%, transparent 48%), radial-gradient(circle at 88% 85%, rgba(110, 196, 163, 0.14) 0%, transparent 45%)",
-          }}
-        />
-
-        {/* Swiss Geometric Arc Watermark */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 240 240"
-          className="pointer-events-none absolute -bottom-14 -left-14 w-56 h-56 opacity-[0.16]"
-        >
-          <circle
-            cx="120"
-            cy="120"
-            r="96"
-            fill="none"
-            stroke="#e7c694"
-            strokeWidth="1"
-            strokeDasharray="4 6"
-          />
-          <circle
-            cx="120"
-            cy="120"
-            r="70"
-            fill="none"
-            stroke="#e7c694"
-            strokeWidth="0.9"
-          />
-          <circle
-            cx="120"
-            cy="120"
-            r="44"
-            fill="none"
-            stroke="#6ec4a3"
-            strokeWidth="0.8"
-            strokeDasharray="2 5"
-          />
-          <path
-            d="M120 12 L120 30 M120 210 L120 228 M12 120 L30 120 M210 120 L228 120"
-            stroke="#e7c694"
-            strokeWidth="1"
-          />
-        </svg>
-
-        {/* Pass Top Row: University Title + Serial */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
-          <div className="flex items-center gap-2 min-w-0">
-            <span
-              className="w-2 h-2 rounded-full shrink-0"
-              style={{
-                background: deptAccent,
-                boxShadow: `0 0 10px ${deptAccent}`,
-              }}
-            />
-            <span className="font-en text-[10.5px] font-extrabold tracking-[0.14em] uppercase text-[#eed8b4] truncate">
-              ZAGAZIG FCI · ACADEMIC PASS
-            </span>
-          </div>
-          <span
-            dir="ltr"
-            className="font-mono-code text-[10.5px] font-bold px-2.5 py-0.5 rounded-lg bg-white/[0.08] border border-[#e7c694]/25 text-[#f3dfb9] whitespace-nowrap shrink-0"
-          >
-            {passSerial}
-          </span>
-        </div>
-
-        {/* Pass Main Identity Row */}
-        <div className="relative z-10 py-5 flex items-center gap-4">
-          <div
-            className="w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-black text-white border shrink-0 shadow-lg"
-            style={{
-              background: isDark
-                ? "linear-gradient(135deg, rgba(216,176,122,0.34), rgba(16,19,28,0.92))"
-                : "linear-gradient(135deg, rgba(231,198,148,0.32), rgba(15,28,52,0.92))",
-              borderColor: "rgba(231, 198, 148, 0.42)",
-            }}
-          >
-            {getInitials(displayName)}
-          </div>
-
-          <div className="min-w-0 flex-1 space-y-1.5 text-right">
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="text-xl sm:text-[22px] font-black tracking-tight text-white truncate">
-                {displayName}
-              </div>
-              {isAdmin && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-[#d8b07a]/20 border border-[#d8b07a]/40 text-[#f3dfb9]">
-                  <Shield className="w-3 h-3" />
-                  <span>أدمن</span>
-                </span>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5 text-[11.5px] font-bold">
-              <span className="px-2.5 py-0.5 rounded-lg bg-white/12 text-white">
-                الفرقة {year}
-              </span>
-              <span
-                dir="ltr"
-                className="font-en px-2.5 py-0.5 rounded-lg font-extrabold border border-[#e7c694]/35 bg-[#d8b07a]/15 text-[#f7e7cb]"
-              >
-                {dept} · {deptNameEn}
-              </span>
-            </div>
-
-            {(displayPhone || email) && (
-              <div
-                dir="ltr"
-                className="font-mono-code text-[11px] text-slate-300/85 truncate text-right pt-0.5"
-              >
-                {displayPhone}
-                {displayPhone && email ? " · " : ""}
-                {email}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Pass Footer Strip */}
-        <div className="relative z-10 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300/90">
-          <span className="inline-flex items-center gap-1.5 font-bold">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#6ec4a3] shrink-0" />
-            <span>بطاقة طالب · منصة A²</span>
-          </span>
-          <span className="font-mono-code text-[10px] tracking-widest uppercase text-[#e7c694]/80">
-            TERM 2026
-          </span>
-        </div>
-      </div>
-
-      {/* Matched Courses Preview Underneath */}
-      <div
-        className="rounded-2xl border p-4 space-y-2.5 backdrop-blur-md"
-        style={{
-          background: "var(--bg-surface)",
-          borderColor: "var(--border-soft)",
-          boxShadow: "var(--shadow-card)",
-        }}
-      >
-        <div className="flex items-center gap-2 text-[12px] font-extrabold">
-          <BookOpen
-            className="w-4 h-4 shrink-0"
-            style={{ color: "var(--brand-primary)" }}
-          />
-          <span style={{ color: "var(--text-primary)" }}>
-            {matchedCourses.badge}
-          </span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {matchedCourses.items.map((item) => (
-            <span
-              key={item}
-              dir="ltr"
-              className="font-en px-2.5 py-1 rounded-xl border text-[11px] font-bold"
-              style={{
-                background: "var(--bg-canvas)",
-                borderColor: "var(--border-soft)",
-                color: "var(--text-secondary)",
-              }}
-            >
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function LoginPage() {
   const router = useRouter();
   const portal = usePortalState();
@@ -575,13 +309,6 @@ export default function LoginPage() {
   const phone = currentUser
     ? (phoneDraft ?? currentUser.phone ?? "")
     : (phoneDraft ?? "");
-
-  const activeDept =
-    DEPT_OPTIONS.find((d) => d.id === dept) ?? DEPT_OPTIONS[0];
-  const matchedCourses = getMatchedCoursesPreview(year);
-  const displayName = name.trim() || "طالب حاسبات";
-  const displayPhone = phone.trim();
-  const passSerial = `ZAG-2026-${dept}-0${year}`;
 
   const quizAverage = useMemo(() => {
     const scores = Object.values(portal.quizScores);
@@ -979,97 +706,11 @@ export default function LoginPage() {
       <main className="relative z-10 flex-1 w-full max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-11 pb-24 md:pb-14 flex items-center">
         {isAuthenticated && currentUser && !needsPhoneCompletion ? (
           /* ================= LOGGED-IN VIEW: STUDENT ACCOUNT HUB ================= */
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* Right Column: Luxury Student Pass + Quick Actions */}
-            <div className="lg:col-span-5 space-y-4">
-              <StudentAcademicPass
-                isDark={isDark}
-                displayName={displayName}
-                year={year}
-                dept={dept}
-                deptNameEn={activeDept.nameEn}
-                deptAccent={activeDept.accent}
-                passSerial={passSerial}
-                displayPhone={displayPhone}
-                email={currentUser.email}
-                isAdmin={currentUser.role === "admin"}
-                matchedCourses={matchedCourses}
-              />
-
-              {/* Quick Actions Panel */}
-              <div
-                className="sapphire-rim rounded-3xl border p-4 sm:p-5 space-y-2.5 backdrop-blur-xl"
-                style={{
-                  background: "var(--bg-surface)",
-                  borderColor: "var(--border-soft)",
-                  boxShadow: "var(--shadow-card)",
-                }}
-              >
-                <Link
-                  href="/courses"
-                  className="w-full min-h-[46px] px-4 py-2.5 rounded-2xl text-[13.5px] font-extrabold inline-flex items-center justify-center gap-2 transition-all hover:brightness-105 hover:-translate-y-px"
-                  style={{
-                    background: "var(--atelier-cta-bg)",
-                    color: "var(--atelier-cta-fg)",
-                    boxShadow: "var(--atelier-cta-shadow)",
-                  }}
-                >
-                  <span>العودة للمواد</span>
-                  <ArrowLeft className="w-4 h-4 shrink-0" />
-                </Link>
-
-                {currentUser.role === "admin" && (
-                  <Link
-                    href="/admin"
-                    className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl border text-[13px] font-extrabold inline-flex items-center justify-center gap-2 transition-all hover:opacity-90"
-                    style={{
-                      background: "var(--accent-warm-soft)",
-                      borderColor: "transparent",
-                      color: "var(--accent-warm-text)",
-                    }}
-                  >
-                    <Shield className="w-4 h-4 shrink-0" />
-                    <span>لوحة التحكم</span>
-                  </Link>
-                )}
-
-                <button
-                  type="button"
-                  onClick={openFeedbackModal}
-                  className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl border text-[13px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors hover:opacity-90"
-                  style={{
-                    background: "var(--bg-canvas)",
-                    borderColor: "var(--border-soft)",
-                    color: "var(--text-primary)",
-                  }}
-                >
-                  <MessageSquare
-                    className="w-4 h-4 shrink-0"
-                    style={{ color: "var(--brand-primary)" }}
-                  />
-                  <span>تواصل / إبلاغ عن مشكلة</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  disabled={signingOut}
-                  className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl border border-rose-500/20 bg-rose-500/[0.08] text-rose-700 dark:text-rose-300 text-[13px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors hover:bg-rose-500/15 disabled:opacity-60"
-                >
-                  {signingOut ? (
-                    <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                  ) : (
-                    <LogOut className="w-4 h-4 shrink-0" />
-                  )}
-                  <span>تسجيل الخروج</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Left Column: Telemetry Tiles + Profile Editor + Subscription Requests */}
-            <div className="lg:col-span-7 space-y-5">
+          <div className="w-full max-w-[1000px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
+            {/* Primary Column: Welcome Header + Telemetry + Profile Editor + Subscriptions */}
+            <div className="lg:col-span-8 space-y-5">
               {/* Calm Welcome Header */}
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold"
@@ -1081,6 +722,32 @@ export default function LoginPage() {
                     <User className="w-3.5 h-3.5" />
                     <span>حساب الطالب</span>
                   </span>
+                  <span
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold"
+                    style={{
+                      background: "var(--bg-surface)",
+                      borderColor: "var(--border-soft)",
+                      color: "var(--text-secondary)",
+                    }}
+                  >
+                    <span>الفرقة {year}</span>
+                    <span>·</span>
+                    <span dir="ltr" className="font-en font-extrabold">
+                      {dept}
+                    </span>
+                  </span>
+                  {currentUser.role === "admin" && (
+                    <span
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold"
+                      style={{
+                        background: "var(--accent-warm-soft)",
+                        color: "var(--accent-warm-text)",
+                      }}
+                    >
+                      <Shield className="w-3 h-3" />
+                      <span>أدمن</span>
+                    </span>
+                  )}
                 </div>
                 <h1
                   className="text-2xl sm:text-[26px] font-black tracking-tight"
@@ -1088,12 +755,20 @@ export default function LoginPage() {
                 >
                   أهلاً يا {currentUser.fullName}
                 </h1>
-                <p
-                  className="text-[13px]"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  تقدمك وملاحظاتك محفوظة تلقائياً على حسابك.
-                </p>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
+                  <p style={{ color: "var(--text-muted)" }}>
+                    تقدمك وملاحظاتك محفوظة تلقائياً على حسابك.
+                  </p>
+                  {currentUser.email && (
+                    <span
+                      dir="ltr"
+                      className="font-mono-code text-[11.5px] font-semibold"
+                      style={{ color: "var(--text-muted)" }}
+                    >
+                      {currentUser.email}
+                    </span>
+                  )}
+                </div>
               </div>
 
               {/* 3 Calm Telemetry Tiles */}
@@ -1211,7 +886,7 @@ export default function LoginPage() {
                     className="text-[12px] mt-0.5"
                     style={{ color: "var(--text-muted)" }}
                   >
-                    عدّل اسمك أو فرقتك أو تخصصك وسيتم تحديث بطاقتك ومقرراتك
+                    عدّل اسمك أو فرقتك أو تخصصك وسيتم تحديث بياناتك ومقرراتك
                     تلقائياً
                   </p>
                 </div>
@@ -1545,61 +1220,89 @@ export default function LoginPage() {
                 )}
               </div>
             </div>
-          </div>
-        ) : (
-          /* ================= LOGGED-OUT OR GOOGLE PHONE COMPLETION VIEW ================= */
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-            {/* Right Column: Luxury Digital Student Academic Pass */}
-            <div className="lg:col-span-6 space-y-4">
-              <div className="space-y-1.5 text-right">
-                <div
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold"
-                  style={{
-                    background: "var(--brand-soft)",
-                    color: "var(--brand-soft-text)",
-                  }}
-                >
-                  <User className="w-3.5 h-3.5" />
-                  <span>حساب الطالب</span>
-                </div>
-                <h2
-                  className="text-xl sm:text-2xl font-black tracking-tight"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  بطاقتك الدراسية على المنصة
-                </h2>
-                <p
-                  className="text-[13px] leading-relaxed"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  تقدمك وملاحظاتك محفوظة تلقائياً على حسابك لتكمل مذاكرتك من
-                  حيث توقفت في أي وقت.
-                </p>
-              </div>
 
-              <StudentAcademicPass
-                isDark={isDark}
-                displayName={displayName}
-                year={year}
-                dept={dept}
-                deptNameEn={activeDept.nameEn}
-                deptAccent={activeDept.accent}
-                passSerial={passSerial}
-                displayPhone={displayPhone}
-                matchedCourses={matchedCourses}
-              />
-            </div>
-
-            {/* Left Column: Clean Atelier Auth Card */}
-            <div className="lg:col-span-6">
+            {/* Sidebar Column: Quick Actions Panel */}
+            <aside className="lg:col-span-4 lg:sticky lg:top-24">
               <div
-                className="sapphire-rim rounded-[28px] border p-5 sm:p-7 space-y-5 backdrop-blur-xl"
+                className="sapphire-rim rounded-3xl border p-4 sm:p-5 space-y-2.5 backdrop-blur-xl"
                 style={{
                   background: "var(--bg-surface)",
                   borderColor: "var(--border-soft)",
                   boxShadow: "var(--shadow-card)",
                 }}
               >
+                <Link
+                  href="/courses"
+                  className="w-full min-h-[46px] px-4 py-2.5 rounded-2xl text-[13.5px] font-extrabold inline-flex items-center justify-center gap-2 transition-all hover:brightness-105 hover:-translate-y-px"
+                  style={{
+                    background: "var(--atelier-cta-bg)",
+                    color: "var(--atelier-cta-fg)",
+                    boxShadow: "var(--atelier-cta-shadow)",
+                  }}
+                >
+                  <span>العودة للمواد</span>
+                  <ArrowLeft className="w-4 h-4 shrink-0" />
+                </Link>
+
+                {currentUser.role === "admin" && (
+                  <Link
+                    href="/admin"
+                    className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl border text-[13px] font-extrabold inline-flex items-center justify-center gap-2 transition-all hover:opacity-90"
+                    style={{
+                      background: "var(--accent-warm-soft)",
+                      borderColor: "transparent",
+                      color: "var(--accent-warm-text)",
+                    }}
+                  >
+                    <Shield className="w-4 h-4 shrink-0" />
+                    <span>لوحة التحكم</span>
+                  </Link>
+                )}
+
+                <button
+                  type="button"
+                  onClick={openFeedbackModal}
+                  className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl border text-[13px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors hover:opacity-90"
+                  style={{
+                    background: "var(--bg-canvas)",
+                    borderColor: "var(--border-soft)",
+                    color: "var(--text-primary)",
+                  }}
+                >
+                  <MessageSquare
+                    className="w-4 h-4 shrink-0"
+                    style={{ color: "var(--brand-primary)" }}
+                  />
+                  <span>تواصل / إبلاغ عن مشكلة</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  disabled={signingOut}
+                  className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl border border-rose-500/20 bg-rose-500/[0.08] text-rose-700 dark:text-rose-300 text-[13px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors hover:bg-rose-500/15 disabled:opacity-60"
+                >
+                  {signingOut ? (
+                    <Loader2 className="w-4 h-4 animate-spin shrink-0" />
+                  ) : (
+                    <LogOut className="w-4 h-4 shrink-0" />
+                  )}
+                  <span>تسجيل الخروج</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+        ) : (
+          /* ================= LOGGED-OUT OR GOOGLE PHONE COMPLETION VIEW ================= */
+          <div className="max-w-[480px] mx-auto w-full">
+            <div
+              className="sapphire-rim rounded-[28px] border p-5 sm:p-7 space-y-5 backdrop-blur-xl"
+              style={{
+                background: "var(--bg-surface)",
+                borderColor: "var(--border-soft)",
+                boxShadow: "var(--shadow-card)",
+              }}
+            >
                 {isAuthenticated && currentUser && needsPhoneCompletion ? (
                   /* Google OAuth Final Step: Phone + Academic Year/Dept */
                   <div className="space-y-4">
@@ -2115,7 +1818,6 @@ export default function LoginPage() {
                     </form>
                   </>
                 )}
-              </div>
             </div>
           </div>
         )}

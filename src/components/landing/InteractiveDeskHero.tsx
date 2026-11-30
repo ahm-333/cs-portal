@@ -4,7 +4,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowDown, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  ArrowDown,
+  BookOpenText,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Layers,
+  ListChecks,
+  Play,
+} from "lucide-react";
 import { useTheme } from "@/components/layout/themeStore";
 import { EDITORIAL_EASE } from "@/components/ui/AwwwardsPrimitives";
 
@@ -533,6 +542,293 @@ function CenterLensContent({ pillar, isDark, reducedMotion }: CenterLensContentP
   }
 }
 
+interface StationMedallionPalette {
+  bg: string;
+  border: string;
+  icon: string;
+  glow: string;
+  ringGlow: string;
+  specular: string;
+}
+
+const getStationMedallionPalette = (
+  pillarId: PillarId,
+  isDark: boolean,
+  isActive: boolean,
+  isHovered: boolean
+): StationMedallionPalette => {
+  const elevated = isActive || isHovered;
+
+  if (isDark) {
+    switch (pillarId) {
+      case "video":
+        return {
+          bg: isActive
+            ? "linear-gradient(145deg, rgba(232, 164, 124, 0.34) 0%, rgba(194, 114, 72, 0.14) 100%)"
+            : elevated
+              ? "linear-gradient(145deg, rgba(232, 164, 124, 0.24) 0%, rgba(194, 114, 72, 0.09) 100%)"
+              : "linear-gradient(145deg, rgba(232, 164, 124, 0.17) 0%, rgba(194, 114, 72, 0.05) 100%)",
+          border: isActive
+            ? "rgba(244, 198, 168, 0.72)"
+            : elevated
+              ? "rgba(232, 164, 124, 0.48)"
+              : "rgba(232, 164, 124, 0.3)",
+          icon: isActive ? "#ffdfc8" : "#ebb08c",
+          glow: "rgba(232, 164, 124, 0.42)",
+          ringGlow: "rgba(232, 164, 124, 0.22)",
+          specular: "linear-gradient(90deg, transparent 8%, rgba(255, 232, 214, 0.78) 50%, transparent 92%)",
+        };
+      case "read":
+        return {
+          bg: isActive
+            ? "linear-gradient(145deg, rgba(114, 203, 168, 0.32) 0%, rgba(62, 148, 116, 0.14) 100%)"
+            : elevated
+              ? "linear-gradient(145deg, rgba(114, 203, 168, 0.22) 0%, rgba(62, 148, 116, 0.09) 100%)"
+              : "linear-gradient(145deg, rgba(114, 203, 168, 0.16) 0%, rgba(62, 148, 116, 0.05) 100%)",
+          border: isActive
+            ? "rgba(164, 238, 210, 0.7)"
+            : elevated
+              ? "rgba(114, 203, 168, 0.48)"
+              : "rgba(114, 203, 168, 0.3)",
+          icon: isActive ? "#c2f6e2" : "#78d2b0",
+          glow: "rgba(114, 203, 168, 0.4)",
+          ringGlow: "rgba(114, 203, 168, 0.2)",
+          specular: "linear-gradient(90deg, transparent 8%, rgba(208, 250, 234, 0.76) 50%, transparent 92%)",
+        };
+      case "summary":
+        return {
+          bg: isActive
+            ? "linear-gradient(145deg, rgba(232, 198, 138, 0.34) 0%, rgba(186, 142, 74, 0.14) 100%)"
+            : elevated
+              ? "linear-gradient(145deg, rgba(232, 198, 138, 0.24) 0%, rgba(186, 142, 74, 0.09) 100%)"
+              : "linear-gradient(145deg, rgba(232, 198, 138, 0.17) 0%, rgba(186, 142, 74, 0.05) 100%)",
+          border: isActive
+            ? "rgba(246, 222, 176, 0.74)"
+            : elevated
+              ? "rgba(232, 198, 138, 0.48)"
+              : "rgba(232, 198, 138, 0.3)",
+          icon: isActive ? "#faebd0" : "#ebd09c",
+          glow: "rgba(232, 198, 138, 0.42)",
+          ringGlow: "rgba(232, 198, 138, 0.22)",
+          specular: "linear-gradient(90deg, transparent 8%, rgba(255, 244, 220, 0.8) 50%, transparent 92%)",
+        };
+      case "quiz":
+        return {
+          bg: isActive
+            ? "linear-gradient(145deg, rgba(192, 178, 232, 0.34) 0%, rgba(128, 114, 184, 0.15) 100%)"
+            : elevated
+              ? "linear-gradient(145deg, rgba(192, 178, 232, 0.24) 0%, rgba(128, 114, 184, 0.09) 100%)"
+              : "linear-gradient(145deg, rgba(192, 178, 232, 0.17) 0%, rgba(128, 114, 184, 0.06) 100%)",
+          border: isActive
+            ? "rgba(220, 210, 248, 0.72)"
+            : elevated
+              ? "rgba(192, 178, 232, 0.48)"
+              : "rgba(192, 178, 232, 0.3)",
+          icon: isActive ? "#e4dcfa" : "#c7baeb",
+          glow: "rgba(192, 178, 232, 0.4)",
+          ringGlow: "rgba(192, 178, 232, 0.2)",
+          specular: "linear-gradient(90deg, transparent 8%, rgba(238, 232, 255, 0.78) 50%, transparent 92%)",
+        };
+    }
+  }
+
+  // Light Mode: Active pills sit on Deep Royal Sapphire Navy; Inactive pills sit on Sunlit Alabaster
+  if (isActive) {
+    switch (pillarId) {
+      case "video":
+        return {
+          bg: "linear-gradient(145deg, rgba(244, 168, 122, 0.36) 0%, rgba(208, 110, 62, 0.16) 100%)",
+          border: "rgba(250, 206, 172, 0.68)",
+          icon: "#ffe0c6",
+          glow: "rgba(244, 168, 122, 0.44)",
+          ringGlow: "rgba(244, 168, 122, 0.24)",
+          specular: "linear-gradient(90deg, transparent 8%, rgba(255, 238, 224, 0.85) 50%, transparent 92%)",
+        };
+      case "read":
+        return {
+          bg: "linear-gradient(145deg, rgba(122, 216, 184, 0.34) 0%, rgba(48, 152, 118, 0.16) 100%)",
+          border: "rgba(166, 238, 214, 0.68)",
+          icon: "#c8f8e6",
+          glow: "rgba(122, 216, 184, 0.42)",
+          ringGlow: "rgba(122, 216, 184, 0.22)",
+          specular: "linear-gradient(90deg, transparent 8%, rgba(218, 252, 240, 0.85) 50%, transparent 92%)",
+        };
+      case "summary":
+        return {
+          bg: "linear-gradient(145deg, rgba(246, 214, 146, 0.34) 0%, rgba(198, 150, 70, 0.16) 100%)",
+          border: "rgba(252, 230, 180, 0.7)",
+          icon: "#fdf0cc",
+          glow: "rgba(246, 214, 146, 0.42)",
+          ringGlow: "rgba(246, 214, 146, 0.24)",
+          specular: "linear-gradient(90deg, transparent 8%, rgba(255, 248, 226, 0.88) 50%, transparent 92%)",
+        };
+      case "quiz":
+        return {
+          bg: "linear-gradient(145deg, rgba(190, 206, 252, 0.34) 0%, rgba(112, 142, 224, 0.16) 100%)",
+          border: "rgba(218, 228, 255, 0.7)",
+          icon: "#e4ecff",
+          glow: "rgba(190, 206, 252, 0.42)",
+          ringGlow: "rgba(190, 206, 252, 0.22)",
+          specular: "linear-gradient(90deg, transparent 8%, rgba(240, 245, 255, 0.88) 50%, transparent 92%)",
+        };
+    }
+  }
+
+  // Light Mode Inactive / Hovered on Sunlit Alabaster
+  switch (pillarId) {
+    case "video":
+      return {
+        bg: isHovered
+          ? "linear-gradient(145deg, rgba(206, 100, 52, 0.22) 0%, rgba(206, 100, 52, 0.08) 100%)"
+          : "linear-gradient(145deg, rgba(206, 100, 52, 0.16) 0%, rgba(206, 100, 52, 0.05) 100%)",
+        border: isHovered ? "rgba(194, 94, 51, 0.44)" : "rgba(194, 94, 51, 0.26)",
+        icon: "#b94f24",
+        glow: "rgba(206, 100, 52, 0.24)",
+        ringGlow: "rgba(194, 94, 51, 0.12)",
+        specular: "linear-gradient(90deg, transparent 10%, rgba(255, 255, 255, 0.92) 50%, transparent 90%)",
+      };
+    case "read":
+      return {
+        bg: isHovered
+          ? "linear-gradient(145deg, rgba(21, 114, 82, 0.2) 0%, rgba(21, 114, 82, 0.07) 100%)"
+          : "linear-gradient(145deg, rgba(21, 114, 82, 0.14) 0%, rgba(21, 114, 82, 0.04) 100%)",
+        border: isHovered ? "rgba(21, 102, 75, 0.42)" : "rgba(21, 102, 75, 0.24)",
+        icon: "#126348",
+        glow: "rgba(21, 114, 82, 0.22)",
+        ringGlow: "rgba(21, 102, 75, 0.12)",
+        specular: "linear-gradient(90deg, transparent 10%, rgba(255, 255, 255, 0.92) 50%, transparent 90%)",
+      };
+    case "summary":
+      return {
+        bg: isHovered
+          ? "linear-gradient(145deg, rgba(186, 126, 36, 0.22) 0%, rgba(186, 126, 36, 0.08) 100%)"
+          : "linear-gradient(145deg, rgba(186, 126, 36, 0.16) 0%, rgba(186, 126, 36, 0.05) 100%)",
+        border: isHovered ? "rgba(168, 110, 24, 0.44)" : "rgba(168, 110, 24, 0.26)",
+        icon: "#9c6414",
+        glow: "rgba(186, 126, 36, 0.24)",
+        ringGlow: "rgba(168, 110, 24, 0.12)",
+        specular: "linear-gradient(90deg, transparent 10%, rgba(255, 255, 255, 0.92) 50%, transparent 90%)",
+      };
+    case "quiz":
+      return {
+        bg: isHovered
+          ? "linear-gradient(145deg, rgba(30, 64, 126, 0.2) 0%, rgba(30, 64, 126, 0.07) 100%)"
+          : "linear-gradient(145deg, rgba(30, 64, 126, 0.14) 0%, rgba(30, 64, 126, 0.04) 100%)",
+        border: isHovered ? "rgba(28, 58, 114, 0.42)" : "rgba(28, 58, 114, 0.24)",
+        icon: "#1d3e7a",
+        glow: "rgba(30, 64, 126, 0.22)",
+        ringGlow: "rgba(28, 58, 114, 0.12)",
+        specular: "linear-gradient(90deg, transparent 10%, rgba(255, 255, 255, 0.92) 50%, transparent 90%)",
+      };
+  }
+};
+
+interface StationMedallionProps {
+  pillarId: PillarId;
+  isActive: boolean;
+  isHovered: boolean;
+  isDark: boolean;
+}
+
+/**
+ * StationMedallion — Tactile horological jewel badge for each of the 4 orbital dial stations.
+ * Features a multi-layer metallic/glass rim, top specular glint, subtle radial glow, and crisp icon.
+ */
+function StationMedallion({
+  pillarId,
+  isActive,
+  isHovered,
+  isDark,
+}: StationMedallionProps) {
+  const palette = getStationMedallionPalette(pillarId, isDark, isActive, isHovered);
+  const iconClass =
+    "relative z-10 w-[10.5px] h-[10.5px] min-[400px]:w-[11.5px] min-[400px]:h-[11.5px] lg:w-[14.5px] lg:h-[14.5px] transition-transform duration-300";
+
+  const renderIcon = () => {
+    switch (pillarId) {
+      case "video":
+        return (
+          <Play
+            className={`${iconClass} translate-x-[0.5px]`}
+            strokeWidth={2.05}
+            fill="currentColor"
+            fillOpacity={isActive ? 0.28 : 0.14}
+            aria-hidden="true"
+          />
+        );
+      case "read":
+        return (
+          <BookOpenText
+            className={iconClass}
+            strokeWidth={1.95}
+            aria-hidden="true"
+          />
+        );
+      case "summary":
+        return (
+          <Layers
+            className={iconClass}
+            strokeWidth={1.95}
+            aria-hidden="true"
+          />
+        );
+      case "quiz":
+        return (
+          <ListChecks
+            className={iconClass}
+            strokeWidth={2}
+            aria-hidden="true"
+          />
+        );
+    }
+  };
+
+  const insetTop = isDark || isActive
+    ? "rgba(255, 255, 255, 0.24)"
+    : "rgba(255, 255, 255, 0.82)";
+  const insetBottom = isDark || isActive
+    ? "rgba(0, 0, 0, 0.22)"
+    : "rgba(18, 36, 68, 0.08)";
+
+  const medallionShadow = isActive
+    ? `inset 0 1px 0 ${insetTop}, inset 0 -1px 0 ${insetBottom}, 0 0 0 2px ${palette.ringGlow}`
+    : isHovered
+      ? `inset 0 1px 0 ${insetTop}, inset 0 -1px 0 ${insetBottom}, 0 0 0 1.5px ${palette.ringGlow}`
+      : `inset 0 1px 0 ${insetTop}, inset 0 -1px 0 ${insetBottom}`;
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`relative overflow-hidden w-[19px] h-[19px] min-[400px]:w-[21px] min-[400px]:h-[21px] lg:w-[29px] lg:h-[29px] rounded-[6.5px] min-[400px]:rounded-[7.5px] lg:rounded-[10px] flex items-center justify-center shrink-0 transition-all duration-300 ease-out ${
+        isActive ? "scale-[1.06]" : "group-hover:scale-[1.05]"
+      }`}
+      style={{
+        background: palette.bg,
+        border: `1px solid ${palette.border}`,
+        boxShadow: medallionShadow,
+        color: palette.icon,
+      }}
+    >
+      {/* Top Metallic / Glass Specular Glint */}
+      <span
+        className="pointer-events-none absolute top-0 inset-x-[14%] h-[1px] opacity-85"
+        style={{ background: palette.specular }}
+      />
+
+      {/* Subtle Colored Inner Radial Glow */}
+      <span
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{
+          background: `radial-gradient(circle at 50% 24%, ${palette.glow} 0%, transparent 74%)`,
+          opacity: isActive ? 0.9 : isHovered ? 0.6 : 0.22,
+        }}
+      />
+
+      {renderIcon()}
+    </span>
+  );
+}
+
 export function InteractiveDeskHero() {
   const theme = useTheme();
   const reducedMotion = useReducedMotion() ?? false;
@@ -744,7 +1040,6 @@ export function InteractiveDeskHero() {
     : "0 16px 34px -6px rgba(16, 35, 68, 0.36), 0 6px 18px -4px rgba(200, 92, 45, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.26)";
 
   const accent1 = isDark ? "#d8b07a" : "#c85c2d";
-  const accent3 = isDark ? "#b4a7d6" : "#17305a";
 
   const ringOuter = isDark ? "rgba(216, 176, 122, 0.18)" : "rgba(23, 48, 90, 0.2)";
   const ringInner = isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(23, 48, 90, 0.13)";
@@ -771,40 +1066,6 @@ export function InteractiveDeskHero() {
   const stepperBg = isDark
     ? "rgba(16, 18, 24, 0.78)"
     : "linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 245, 236, 0.92) 100%)";
-
-  // Per-station number badge palette when inactive (uniform node surface across all 4 stations!)
-  const getInactiveNumStyle = (id: PillarId) => {
-    switch (id) {
-      case "video":
-        return {
-          background: isDark
-            ? "rgba(216, 176, 122, 0.14)"
-            : "rgba(194, 94, 51, 0.13)",
-          color: isDark ? "#eed2a4" : "#c25e33",
-        };
-      case "read":
-        return {
-          background: isDark
-            ? "rgba(110, 196, 163, 0.14)"
-            : "rgba(21, 102, 75, 0.13)",
-          color: isDark ? "#6ec4a3" : "#15664b",
-        };
-      case "summary":
-        return {
-          background: isDark
-            ? "rgba(216, 176, 122, 0.14)"
-            : "rgba(194, 94, 51, 0.13)",
-          color: isDark ? "#eed2a4" : "#c25e33",
-        };
-      case "quiz":
-        return {
-          background: isDark
-            ? "rgba(180, 167, 214, 0.16)"
-            : "rgba(22, 40, 71, 0.1)",
-          color: accent3,
-        };
-    }
-  };
 
   return (
     <section
@@ -1112,18 +1373,6 @@ export function InteractiveDeskHero() {
                     : "rgba(226, 234, 248, 0.88)"
                   : textMuted;
 
-                const numStyle = isActive
-                  ? isDark
-                    ? {
-                        background: "rgba(216, 176, 122, 0.2)",
-                        color: "#eed2a4",
-                      }
-                    : {
-                        background: "rgba(243, 214, 165, 0.22)",
-                        color: "#f6deb4",
-                      }
-                  : getInactiveNumStyle(pillar.id);
-
                 const nodeShadow = isActive
                   ? isDark
                     ? `0 14px 34px rgba(0, 0, 0, 0.54), 0 0 0 4px ${coreHalo}`
@@ -1144,7 +1393,7 @@ export function InteractiveDeskHero() {
                     onMouseEnter={() => setHoveredIdx(pillar.index)}
                     onMouseLeave={() => setHoveredIdx(null)}
                     aria-pressed={isActive}
-                    className={`absolute z-10 ${pillar.positionClass} px-2 py-1 min-[400px]:px-2.5 min-[400px]:py-1.5 lg:px-3.5 lg:py-2 rounded-[10px] lg:rounded-[14px] backdrop-blur-md flex items-center gap-1.5 lg:gap-2.5 whitespace-nowrap cursor-pointer transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2`}
+                    className={`group absolute z-10 ${pillar.positionClass} px-2 py-1 min-[400px]:px-2.5 min-[400px]:py-1.5 lg:px-3.5 lg:py-2 rounded-[10px] lg:rounded-[14px] backdrop-blur-md flex items-center gap-1.5 lg:gap-2.5 whitespace-nowrap cursor-pointer transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2`}
                     style={{
                       background: nodeBg,
                       border: `1px solid ${nodeBorder}`,
@@ -1152,13 +1401,12 @@ export function InteractiveDeskHero() {
                       color: nodeTitleColor,
                     }}
                   >
-                    <span
-                      dir="ltr"
-                      className="font-mono-code w-[17px] h-[17px] min-[400px]:w-[19px] min-[400px]:h-[19px] lg:w-6 lg:h-6 rounded-[5px] lg:rounded-[8px] flex items-center justify-center text-[8.5px] min-[400px]:text-[9px] lg:text-[10.5px] font-extrabold shrink-0"
-                      style={numStyle}
-                    >
-                      {pillar.num}
-                    </span>
+                    <StationMedallion
+                      pillarId={pillar.id}
+                      isActive={isActive}
+                      isHovered={isHovered}
+                      isDark={isDark}
+                    />
                     <span className="flex flex-col text-right leading-[1.22]">
                       <span className="text-[9.5px] min-[400px]:text-[10px] lg:text-[12px] font-extrabold">
                         {pillar.label}

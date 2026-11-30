@@ -1729,85 +1729,233 @@ export default function CourseWorkspaceClient({
                 ) : null}
               </div>
             ) : isLockedView ? (
-              /* ==================== LOCKED PAID LESSON VIEW (SUBSCRIPTION FLOW) ==================== */
-              <div
-                className="sapphire-rim flex min-h-[380px] flex-col items-center justify-center rounded-2xl border p-6 text-center sm:p-10"
-                style={{
-                  background: "var(--bg-canvas)",
-                  borderColor: "var(--border-soft)",
-                }}
-              >
+              /* ==================== LOCKED PAID LESSON VIEW (ATELIER ACCESS PASS) ==================== */
+              <div className="relative overflow-hidden rounded-2xl border border-[#162847]/14 bg-[linear-gradient(160deg,#fffdf9_0%,#f6f3eb_100%)] shadow-[0_14px_36px_-14px_rgba(22,40,71,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] dark:border-[#d8b07a]/22 dark:bg-[linear-gradient(160deg,#12151f_0%,#0c0e14_100%)] dark:shadow-[0_18px_44px_-16px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,245,230,0.06)]">
+                {/* Top specular champagne / sapphire hairline */}
                 <div
-                  className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-[linear-gradient(90deg,transparent_4%,rgba(194,94,51,0.52)_28%,rgba(22,40,71,0.72)_52%,rgba(21,102,75,0.42)_76%,transparent_96%)] dark:bg-[linear-gradient(90deg,transparent_4%,rgba(216,176,122,0.65)_36%,rgba(238,210,164,0.92)_50%,rgba(110,196,163,0.45)_74%,transparent_96%)]"
+                />
+
+                {/* Subtle architectural drafting grid */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-90"
                   style={{
-                    background: "var(--accent-warm-soft)",
-                    borderColor:
-                      "color-mix(in srgb, var(--accent-warm) 36%, transparent)",
-                    color: "var(--accent-warm-text)",
+                    backgroundImage:
+                      "linear-gradient(to left, var(--atelier-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--atelier-grid) 1px, transparent 1px)",
+                    backgroundSize: "36px 36px",
+                    maskImage:
+                      "linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.14) 100%)",
+                    WebkitMaskImage:
+                      "linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.14) 100%)",
                   }}
-                >
-                  <Lock className="h-6 w-6" />
-                </div>
+                />
 
-                <span
-                  className="font-mono-code mb-2 rounded-full border px-3 py-0.5 text-[11px] font-black"
-                  style={{
-                    background: "var(--bg-surface)",
-                    borderColor: "var(--border-soft)",
-                    color: "var(--accent-warm-text)",
-                  }}
-                >
-                  {course.code} · اشتراك الترم الكامل ({course.price} ج.م)
-                </span>
+                <div className="relative grid grid-cols-1 lg:grid-cols-12">
+                  {/* RIGHT COLUMN (RTL START): Editorial Overview & Feature Matrix */}
+                  <div className="flex flex-col justify-between gap-6 p-5 sm:p-7 lg:col-span-7 lg:p-8">
+                    <div className="space-y-4">
+                      {/* Editorial Eyebrow Row */}
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
+                        <span
+                          dir="ltr"
+                          className="font-mono-code inline-flex items-center rounded-md border border-[#162847]/16 bg-[#162847]/[0.06] px-2 py-0.5 text-[11px] font-black tracking-wide text-[#162847] dark:border-[#d8b07a]/28 dark:bg-[#d8b07a]/10 dark:text-[#eed2a4]"
+                        >
+                          {course.code}
+                        </span>
 
-                <h2
-                  className="max-w-lg text-xl font-black sm:text-2xl"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  هذا الفصل ضمن الاشتراك الكامل لمادة{" "}
-                  <span className="font-en">{course.title_en}</span>
-                </h2>
+                        {activeLessonMeta?.title ? (
+                          <>
+                            <span
+                              aria-hidden="true"
+                              className="text-[11px]"
+                              style={{ color: "var(--text-muted)" }}
+                            >
+                              /
+                            </span>
+                            <span
+                              className="max-w-[230px] truncate text-[12px] font-bold sm:max-w-[300px]"
+                              style={{ color: "var(--text-secondary)" }}
+                            >
+                              {
+                                splitBilingualTitle(activeLessonMeta.title)
+                                  .primary
+                              }
+                            </span>
+                          </>
+                        ) : null}
 
-                <p
-                  className="mt-2 max-w-md text-[13.5px] leading-relaxed"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  اشترك مرة واحدة بـ{" "}
-                  <strong style={{ color: "var(--text-primary)" }}>
-                    {course.price} ج.م
-                  </strong>{" "}
-                  لفصل دراسي كامل وافتح جميع فيديوهات الشرح، قراءة الفصول،
-                  الملخصات السريعة، الكويزات، والمساعد الذكي.
-                </p>
+                        <span className="ms-auto inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#c25e33] dark:text-[#d8b07a]">
+                          <Lock className="h-3 w-3 shrink-0" />
+                          <span>محتوى مشتركين</span>
+                        </span>
+                      </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={handleTriggerUnlock}
-                    className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-extrabold shadow-sm transition-opacity hover:opacity-92"
-                    style={{
-                      background: "var(--atelier-cta-bg)",
-                      color: "var(--atelier-cta-fg)",
-                    }}
-                  >
-                    <CreditCard className="h-4 w-4 shrink-0" />
-                    <span>اشترك في المادة الآن (فودافون كاش / InstaPay)</span>
-                  </button>
+                      {/* Headline + English Subtitle */}
+                      <div className="space-y-1.5">
+                        <h2
+                          className="text-[21px] font-black leading-[1.35] tracking-tight sm:text-[25px]"
+                          style={{ color: "var(--text-primary)" }}
+                        >
+                          افتح المنهج الكامل لمادة {course.title}
+                        </h2>
+                        {course.title_en ? (
+                          <p
+                            dir="ltr"
+                            className="font-en text-right text-[12.5px] font-semibold tracking-wide"
+                            style={{ color: "var(--text-muted)" }}
+                          >
+                            {course.title_en}
+                          </p>
+                        ) : null}
+                      </div>
 
-                  {firstFreeLesson && firstFreeLesson.id !== currentLessonId ? (
-                    <Link
-                      href={`/courses/${course.slug}/${firstFreeLesson.id}`}
-                      className="inline-flex min-h-[46px] items-center gap-2 rounded-xl border px-4 py-2.5 text-[13px] font-bold transition-colors hover:border-[var(--border-strong)]"
-                      style={{
-                        background: "var(--bg-surface)",
-                        borderColor: "var(--border-soft)",
-                        color: "var(--text-primary)",
-                      }}
-                    >
-                      <PlayCircle className="h-4 w-4 shrink-0" />
-                      <span>معاينة الفصل الأول مجاناً</span>
-                    </Link>
-                  ) : null}
+                      {/* Concise 1-line human explanation */}
+                      <p
+                        className="max-w-xl text-[13.5px] leading-relaxed"
+                        style={{ color: "var(--text-secondary)" }}
+                      >
+                        هذا الفصل جزء من اشتراك الترم الكامل للمادة — افتح جميع
+                        الفصول وأدوات المذاكرة مرة واحدة على حسابك.
+                      </p>
+                    </div>
+
+                    {/* Minimal 2x2 Architectural Feature Grid */}
+                    <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-[#162847]/11 bg-[#162847]/10 sm:grid-cols-2 dark:border-[#fff5e6]/10 dark:bg-[#fff5e6]/[0.07]">
+                      {[
+                        {
+                          label: "جميع فصول وفيديوهات الشرح",
+                          Icon: PlayCircle,
+                        },
+                        {
+                          label: "الشرح التفاعلي والملخصات السريعة",
+                          Icon: BookOpen,
+                        },
+                        {
+                          label: "الكويزات الفورية وبنك الأخطاء",
+                          Icon: CheckSquare,
+                        },
+                        {
+                          label: "المساعد الذكي لكل فصل",
+                          Icon: Sparkles,
+                        },
+                      ].map(({ label, Icon }) => (
+                        <div
+                          key={label}
+                          className="flex items-center gap-3 bg-[#fffdf9]/95 px-3.5 py-3 dark:bg-[#12151f]/95"
+                        >
+                          <Icon className="h-4 w-4 shrink-0 text-[#1e355c] dark:text-[#d8b07a]" />
+                          <span
+                            className="text-[12.5px] font-bold leading-snug"
+                            style={{ color: "var(--text-primary)" }}
+                          >
+                            {label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* LEFT COLUMN (RTL END): Elevated Access Pass Panel */}
+                  <div className="flex flex-col justify-between gap-6 border-t border-[#162847]/11 bg-[linear-gradient(180deg,rgba(246,245,241,0.78)_0%,rgba(255,253,249,0.96)_100%)] p-5 sm:p-7 lg:col-span-5 lg:border-s lg:border-t-0 lg:p-8 dark:border-[#d8b07a]/16 dark:bg-[linear-gradient(180deg,rgba(10,12,18,0.92)_0%,rgba(16,19,28,0.96)_100%)]">
+                    <div className="space-y-5">
+                      {/* Pass Header Row */}
+                      <div className="flex items-center justify-between gap-2 border-b border-[#162847]/10 pb-3 dark:border-[#fff5e6]/10">
+                        <span
+                          className="text-[12px] font-extrabold"
+                          style={{ color: "var(--text-primary)" }}
+                        >
+                          بطاقة الاشتراك
+                        </span>
+                        <span
+                          dir="ltr"
+                          className="font-mono-code text-[10.5px] font-bold tracking-wider uppercase text-[#15664b] dark:text-[#6ec4a3]"
+                        >
+                          {sortedLessons.length > 0
+                            ? `${sortedLessons.length} CHAPTERS`
+                            : "FULL ACCESS"}
+                        </span>
+                      </div>
+
+                      {/* Term Pricing Readout */}
+                      <div className="space-y-1.5">
+                        {course.price > 0 ? (
+                          <div className="flex items-baseline gap-2">
+                            <span className="font-mono-code text-[38px] font-black leading-none tracking-tight tabular-nums text-[#162847] sm:text-[42px] dark:text-[#eed2a4]">
+                              {course.price}
+                            </span>
+                            <span
+                              className="text-[15px] font-extrabold"
+                              style={{ color: "var(--text-secondary)" }}
+                            >
+                              ج.م
+                            </span>
+                          </div>
+                        ) : (
+                          <div className="text-[22px] font-black leading-tight text-[#162847] dark:text-[#eed2a4]">
+                            اشتراك الترم الكامل
+                          </div>
+                        )}
+
+                        <p
+                          className="text-[12.5px] font-bold"
+                          style={{ color: "var(--text-secondary)" }}
+                        >
+                          للترم الكامل · دفع مرة واحدة
+                        </p>
+                      </div>
+
+                      {/* Payment Method Clarity */}
+                      <div
+                        className="rounded-xl border border-[#162847]/10 bg-white/75 px-3.5 py-2.5 text-[11.5px] font-bold leading-relaxed dark:border-[#fff5e6]/8 dark:bg-[#fff5e6]/[0.03]"
+                        style={{ color: "var(--text-muted)" }}
+                      >
+                        فودافون كاش ·{" "}
+                        <span
+                          dir="ltr"
+                          className="font-en inline-block font-bold"
+                          style={{ color: "var(--text-secondary)" }}
+                        >
+                          InstaPay
+                        </span>{" "}
+                        · تفعيل سريع على حسابك
+                      </div>
+                    </div>
+
+                    {/* Primary & Secondary Actions */}
+                    <div className="space-y-2.5">
+                      <button
+                        type="button"
+                        onClick={handleTriggerUnlock}
+                        className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-[13.5px] font-black transition-all hover:opacity-95 active:scale-[0.99]"
+                        style={{
+                          background: "var(--atelier-cta-bg)",
+                          color: "var(--atelier-cta-fg)",
+                          boxShadow: "var(--atelier-cta-shadow)",
+                        }}
+                      >
+                        <CreditCard className="h-4 w-4 shrink-0" />
+                        <span>اشترك الآن</span>
+                      </button>
+
+                      {firstFreeLesson &&
+                      firstFreeLesson.id !== currentLessonId ? (
+                        <Link
+                          href={`/courses/${course.slug}/${firstFreeLesson.id}`}
+                          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-[12.5px] font-extrabold transition-colors hover:border-[var(--border-strong)]"
+                          style={{
+                            background: "var(--atelier-sec-bg)",
+                            borderColor: "var(--border-soft)",
+                            color: "var(--atelier-sec-fg)",
+                          }}
+                        >
+                          <PlayCircle className="h-4 w-4 shrink-0" />
+                          <span>معاينة الفصل المجاني أولاً</span>
+                        </Link>
+                      ) : null}
+                    </div>
+                  </div>
                 </div>
               </div>
             ) : (

@@ -888,10 +888,6 @@ export function CoursesHubClient({
     });
   };
 
-  const handleSelectCourse = (courseId: string) => {
-    setSelectedCourseId(courseId);
-  };
-
   const handleLogout = async () => {
     setSigningOut(true);
     setAvatarMenuOpen(false);
@@ -1940,14 +1936,12 @@ export function CoursesHubClient({
                       : "0 2px 4px rgba(15, 29, 54, 0.045), 0 8px 22px -8px rgba(18, 38, 72, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.96)";
 
                   return (
-                    <button
+                    <Link
                       key={course.id}
-                      type="button"
+                      href={`/courses/${course.slug}`}
                       onMouseEnter={() => setSelectedCourseId(course.id)}
                       onFocus={() => setSelectedCourseId(course.id)}
-                      onClick={() => handleSelectCourse(course.id)}
-                      aria-pressed={isSelected}
-                      className="group relative w-full text-right rounded-2xl border p-4 flex items-center gap-4 transition-[transform,border-color,box-shadow,background-color] duration-200 hover:-translate-y-0.5 cursor-pointer overflow-hidden hover:border-[var(--border-strong)]"
+                      className="group relative w-full text-right rounded-2xl border p-4 flex items-center gap-4 transition-[transform,border-color,box-shadow,background-color] duration-200 hover:-translate-y-0.5 active:scale-[0.995] cursor-pointer overflow-hidden hover:border-[var(--border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
                       style={{
                         background: rowBg,
                         borderColor: rowBorder,
@@ -2097,8 +2091,20 @@ export function CoursesHubClient({
                         isSelected={isSelected}
                         isDark={isDark}
                       />
+
+                      <ChevronLeft
+                        aria-hidden="true"
+                        className="w-4 h-4 shrink-0 transition-[transform,opacity,color] duration-200 opacity-45 group-hover:opacity-100 group-hover:-translate-x-1"
+                        style={{
+                          color: isSelected
+                            ? isDark
+                              ? "#d8b07a"
+                              : "#c25e33"
+                            : "var(--text-muted)",
+                        }}
+                      />
                     </div>
-                  </button>
+                  </Link>
                 );
               })}
 
